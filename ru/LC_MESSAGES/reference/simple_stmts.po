@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 18:01+0000\n"
+"POT-Creation-Date: 2026-11-29 21:30+0000\n"
 "PO-Revision-Date: 2025-09-16 00:02+0000\n"
 "Last-Translator: Dmitry Luschan, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/python-doc/teams/5390/"
@@ -1435,33 +1435,24 @@ msgid ""
 "inside a function, class body, "
 "or :keyword:`try`/:keyword:`except`/:keyword:`finally` block raises "
 "a :exc:`SyntaxError`. Star imports cannot be lazy (``lazy from module import "
-"*`` is a syntax error), and :ref:`future statements <future>` cannot be lazy."
+"*`` is a syntax error). Explicit :keyword:`lazy` syntax is also invalid "
+"for :ref:`future statements <future>`."
 msgstr ""
-"Ленивые импорты разрешены только на уровне модуля. "
-"Использование :keyword:`lazy` внутри функции, тела класса или "
-"блока :keyword:`try`/:keyword:`except`/:keyword:`finally` возбуждает "
-"исключение :exc:`SyntaxError`. Импорты с подстановочным знаком не могут быть "
-"ленивыми (``lazy from module import *`` является синтаксической ошибкой) так "
-"же, как и :ref:`инструкции будущих возможностей <future>`."
 
 #: ../../reference/simple_stmts.rst:899
 msgid ""
-"When using ``lazy from ... import``, each imported name is bound to a lazy "
-"proxy object. The first access to any of these names triggers loading of the "
-"entire module and resolves only that specific name to its actual value. "
-"Other names remain as lazy proxies until they are accessed."
+"With ``lazy from ... import``, each imported name can have its own proxy. If "
+"the module is already initialized, Python can bind an attribute without a "
+"proxy. Otherwise, the first access loads the module and resolves the "
+"requested name. Other names remain unresolved until access. If a name refers "
+"to a submodule, access loads that submodule and its dependencies."
 msgstr ""
-"При использовании ``lazy from ... import`` каждое импортированное имя "
-"связывается с ленивым прокси-объектом. Первое обращение к любому из этих "
-"имён запускает загрузку всего модуля и разрешает только это конкретное имя, "
-"заменяя его фактическим значением. Остальные имена остаются ленивыми прокси-"
-"объектами до тех пор, пока к ним не обратятся."
 
-#: ../../reference/simple_stmts.rst:904
+#: ../../reference/simple_stmts.rst:907
 msgid "Example::"
 msgstr "Пример::"
 
-#: ../../reference/simple_stmts.rst:906
+#: ../../reference/simple_stmts.rst:909
 msgid ""
 "lazy import json\n"
 "import sys\n"
@@ -1483,7 +1474,7 @@ msgstr ""
 "\n"
 "print('json' in sys.modules)  # True — теперь загружен"
 
-#: ../../reference/simple_stmts.rst:916
+#: ../../reference/simple_stmts.rst:919
 msgid ""
 "If an error occurs during module loading (such as :exc:`ImportError` "
 "or :exc:`SyntaxError`), it is raised at the point where the lazy import is "
@@ -1493,15 +1484,99 @@ msgstr ""
 "или :exc:`SyntaxError`), она возбуждается в месте первого использования "
 "ленивого импорта, а не в самой инструкции импорта."
 
-#: ../../reference/simple_stmts.rst:920
-msgid "See :pep:`810` for the full specification of lazy imports."
-msgstr "См. :pep:`810` для полной спецификации ленивых импортов."
+#: ../../reference/simple_stmts.rst:923
+msgid "The sections below describe name resolution and runtime controls."
+msgstr ""
 
-#: ../../reference/simple_stmts.rst:927
+#: ../../reference/simple_stmts.rst:925
+msgid ""
+":pep:`810` provides the rationale and initial specification for lazy imports."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:931
+msgid "Resolution and side effects"
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:933
+msgid ""
+"Python resolves a proxy when code reads the imported name or accesses that "
+"name as a module attribute. After resolution, Python replaces the proxy if "
+"the namespace permits writes and the entry still contains that proxy."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:937
+msgid ""
+"Direct access through :func:`globals` or a module's :attr:`~module.__dict__` "
+"returns the proxy without resolution. The same applies to dictionary "
+"iteration. :func:`dir` lists the names of a module and does not resolve its "
+"lazy imports. Use :class:`types.LazyImportType` to identify a proxy. "
+"Its :meth:`~types.LazyImportType.resolve` method returns the imported object."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:944
+msgid ""
+"The module search occurs at resolution time. Changes to :data:`sys.path` or "
+"import hooks before resolution can change which module Python imports. "
+"Direct calls to :func:`__import__` and :func:`importlib.import_module` are "
+"eager."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:949
+msgid ""
+"Module code executes when resolution loads the module. Side effects, such as "
+"plugin registration, occur at that time. If a program needs these side "
+"effects before the first use of an imported name, use an eager import. In "
+"the default ``\"normal\"`` mode, omit :keyword:`lazy` and exclude the module "
+"from :attr:`~module.__lazy_modules__`."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:956
+msgid ""
+"An import failure leaves the proxy available for a later attempt. If "
+"resolution recursively accesses the same unresolved proxy, Python "
+"raises :exc:`ImportCycleError`."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:961
+msgid "Runtime controls"
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:963
+msgid ""
+"The default ``\"normal\"`` mode respects explicit :keyword:`lazy` statements "
+"and :attr:`~module.__lazy_modules__`. The ``\"all\"`` mode also makes other "
+"eligible module-scope imports lazy. Imports inside functions, class bodies, "
+"and :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks remain eager. "
+"Star imports also remain eager."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:970
+msgid ""
+"Set the mode with :option:`-X lazy_imports <-"
+"X>`, :envvar:`PYTHON_LAZY_IMPORTS`, "
+"or :func:`sys.set_lazy_imports`. :func:`sys.get_lazy_imports` returns the "
+"current mode. A mode change applies to subsequent import statements. It does "
+"not resolve proxies from earlier statements."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:976
+msgid ""
+":func:`sys.set_lazy_imports_filter` supplies a filter that can force any "
+"potentially lazy import to be eager. This also applies to "
+"explicit :keyword:`lazy` statements. The filter runs when the import "
+"statement executes. A filter exception therefore occurs at the import "
+"statement. The filter cannot make an otherwise eager import lazy."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:982
+msgid "See also :data:`sys.lazy_modules`."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:987
 msgid "Compatibility via ``__lazy_modules__``"
 msgstr "Совместимость через ``__lazy_modules__``"
 
-#: ../../reference/simple_stmts.rst:932
+#: ../../reference/simple_stmts.rst:992
 msgid ""
 "As an alternative to using the :keyword:`lazy` keyword, a module can opt "
 "into lazy loading for specific imports by defining a module-"
@@ -1520,7 +1595,7 @@ msgstr ""
 "в :attr:`!__lazy_modules__`, рассматривается как ленивый импорт — так же, "
 "как если бы использовалось ключевое слово :keyword:`lazy`."
 
-#: ../../reference/simple_stmts.rst:940
+#: ../../reference/simple_stmts.rst:1000
 msgid ""
 "This provides a way to enable lazy loading for specific dependencies without "
 "changing individual ``import`` statements. This is useful when supporting "
@@ -1531,7 +1606,7 @@ msgstr ""
 "Python старше 3.15 и одновременно использовать ленивые импорты в Python 3.15 "
 "и более новых версиях."
 
-#: ../../reference/simple_stmts.rst:944
+#: ../../reference/simple_stmts.rst:1004
 msgid ""
 "__lazy_modules__ = [\"json\", \"pathlib\"]\n"
 "\n"
@@ -1547,7 +1622,7 @@ msgstr ""
 "\n"
 "import pathlib  # загружается лениво"
 
-#: ../../reference/simple_stmts.rst:951
+#: ../../reference/simple_stmts.rst:1011
 msgid ""
 "Relative imports are resolved to their absolute name before the lookup, "
 "so :attr:`!__lazy_modules__` must always contain fully qualified module "
@@ -1557,7 +1632,7 @@ msgstr ""
 "поэтому :attr:`!__lazy_modules__` всегда должен содержать полные "
 "квалифицированные имена модулей."
 
-#: ../../reference/simple_stmts.rst:954
+#: ../../reference/simple_stmts.rst:1014
 msgid ""
 "For ``from``-style imports, the relevant name is the module following "
 "``from``, not the names of its members::"
@@ -1565,7 +1640,7 @@ msgstr ""
 "Для ``from``-style imports, the relevant name is the module following "
 "``from``,  а не имена его элементов::"
 
-#: ../../reference/simple_stmts.rst:957
+#: ../../reference/simple_stmts.rst:1017
 msgid ""
 "# In mypackage/mymodule.py\n"
 "__lazy_modules__ = [\"mypackage\", \"mypackage.sub.utils\"]\n"
@@ -1584,7 +1659,7 @@ msgstr ""
 "mypackage.sub.utils\n"
 "import json                  # загружается сразу (нет в __lazy_modules__)"
 
-#: ../../reference/simple_stmts.rst:964
+#: ../../reference/simple_stmts.rst:1024
 msgid ""
 "Imports inside functions, class bodies, "
 "or :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks are always "
@@ -1594,11 +1669,11 @@ msgstr ""
 "блоков :keyword:`try`/:keyword:`except`/:keyword:`finally` всегда "
 "выполняются сразу, независимо от :attr:`!__lazy_modules__`."
 
-#: ../../reference/simple_stmts.rst:973
+#: ../../reference/simple_stmts.rst:1033
 msgid "Future statements"
 msgstr "Инструкции будущих возможностей"
 
-#: ../../reference/simple_stmts.rst:979
+#: ../../reference/simple_stmts.rst:1039
 msgid ""
 "A :dfn:`future statement` is a directive to the compiler that a particular "
 "module should be compiled using syntax or semantics that will be available "
@@ -1609,7 +1684,7 @@ msgstr ""
 "синтаксиса или семантики, которые станут стандартными в одном из будущих "
 "выпусков Python."
 
-#: ../../reference/simple_stmts.rst:983
+#: ../../reference/simple_stmts.rst:1043
 msgid ""
 "The future statement is intended to ease migration to future versions of "
 "Python that introduce incompatible changes to the language.  It allows use "
@@ -1621,7 +1696,7 @@ msgstr ""
 "использовать новые возможности на уровне отдельных модулей ещё до того, как "
 "они станут стандартными в будущих выпусках Python."
 
-#: ../../reference/simple_stmts.rst:995
+#: ../../reference/simple_stmts.rst:1055
 msgid ""
 "A future statement must appear near the top of the module.  The only lines "
 "that can appear before a future statement are:"
@@ -1629,23 +1704,23 @@ msgstr ""
 "Инструкции будущих возможностей должны находиться в начале модуля. Перед "
 "ними могут встречаться только следующие строки:"
 
-#: ../../reference/simple_stmts.rst:998
+#: ../../reference/simple_stmts.rst:1058
 msgid "the module docstring (if any),"
 msgstr "строка документации модуля (если она есть),"
 
-#: ../../reference/simple_stmts.rst:999
+#: ../../reference/simple_stmts.rst:1059
 msgid "comments,"
 msgstr "комментарии,"
 
-#: ../../reference/simple_stmts.rst:1000
+#: ../../reference/simple_stmts.rst:1060
 msgid "blank lines, and"
 msgstr "пустые строки и"
 
-#: ../../reference/simple_stmts.rst:1001
+#: ../../reference/simple_stmts.rst:1061
 msgid "other future statements."
 msgstr "другие инструкции будущих возможностей."
 
-#: ../../reference/simple_stmts.rst:1003
+#: ../../reference/simple_stmts.rst:1063
 msgid ""
 "The only feature that requires using the future statement is ``annotations`` "
 "(see :pep:`563`)."
@@ -1653,7 +1728,7 @@ msgstr ""
 "Единственная функциональность, требующая использования инструкции будущих "
 "возможностей — это ``annotations`` (см. :pep:`563`)."
 
-#: ../../reference/simple_stmts.rst:1006
+#: ../../reference/simple_stmts.rst:1066
 msgid ""
 "All historical features enabled by the future statement are still recognized "
 "by Python 3.  The list includes ``absolute_import``, ``division``, "
@@ -1670,7 +1745,7 @@ msgstr ""
 "поскольку вся эта функциональность уже включена, и сохраняются только для "
 "обратной совместимости."
 
-#: ../../reference/simple_stmts.rst:1013
+#: ../../reference/simple_stmts.rst:1073
 msgid ""
 "A future statement is recognized and treated specially at compile time: "
 "Changes to the semantics of core constructs are often implemented by "
@@ -1686,7 +1761,7 @@ msgstr ""
 "зарезервированное слово), и тогда компилятору требуется по-другому "
 "анализировать модуль. Такие решения нельзя откладывать до времени выполнения."
 
-#: ../../reference/simple_stmts.rst:1020
+#: ../../reference/simple_stmts.rst:1080
 msgid ""
 "For any given release, the compiler knows which feature names have been "
 "defined, and raises a compile-time error if a future statement contains a "
@@ -1696,7 +1771,7 @@ msgstr ""
 "возможностей определены, и выдаёт ошибку на этапе компиляции, если "
 "инструкция будущих возможностей содержит неизвестное ему имя."
 
-#: ../../reference/simple_stmts.rst:1024
+#: ../../reference/simple_stmts.rst:1084
 msgid ""
 "The direct runtime semantics are the same as for any import statement: there "
 "is a standard module :mod:`__future__`, described later, and it will be "
@@ -1707,7 +1782,7 @@ msgstr ""
 "описанный далее, и он импортируется обычным образом в момент выполнения "
 "инструкции будущих возможностей."
 
-#: ../../reference/simple_stmts.rst:1028
+#: ../../reference/simple_stmts.rst:1088
 msgid ""
 "The interesting runtime semantics depend on the specific feature enabled by "
 "the future statement."
@@ -1715,15 +1790,15 @@ msgstr ""
 "Более существенные аспекты семантики времени выполнения зависят от "
 "конкретной функциональности, включаемой инструкцией будущих возможностей."
 
-#: ../../reference/simple_stmts.rst:1031
+#: ../../reference/simple_stmts.rst:1091
 msgid "Note that there is nothing special about the statement::"
 msgstr "Обратите внимание, что в этой инструкции нет ничего особенного::"
 
-#: ../../reference/simple_stmts.rst:1033
+#: ../../reference/simple_stmts.rst:1093
 msgid "import __future__ [as name]"
 msgstr "import __future__ [as name]"
 
-#: ../../reference/simple_stmts.rst:1035
+#: ../../reference/simple_stmts.rst:1095
 msgid ""
 "That is not a future statement; it's an ordinary import statement with no "
 "special semantics or syntax restrictions."
@@ -1731,7 +1806,7 @@ msgstr ""
 "Это не инструкция будущих возможностей, а обычная инструкция импорта, не "
 "имеющая ни специальной семантики, ни синтаксических ограничений."
 
-#: ../../reference/simple_stmts.rst:1038
+#: ../../reference/simple_stmts.rst:1098
 msgid ""
 "Code compiled by calls to the built-in functions :func:`exec` "
 "and :func:`compile` that occur in a module :mod:`!M` containing a future "
@@ -1746,7 +1821,7 @@ msgstr ""
 "изменить с помощью дополнительных аргументов функции :func:`compile` — "
 "подробности см. в её документации."
 
-#: ../../reference/simple_stmts.rst:1044
+#: ../../reference/simple_stmts.rst:1104
 msgid ""
 "A future statement typed at an interactive interpreter prompt will take "
 "effect for the rest of the interpreter session.  If an interpreter is "
@@ -1760,19 +1835,19 @@ msgstr ""
 "скрипт содержит инструкцию будущих возможностей, то она будет действовать и "
 "в интерактивном сеансе, который начинается после выполнения скрипта."
 
-#: ../../reference/simple_stmts.rst:1052
+#: ../../reference/simple_stmts.rst:1112
 msgid ":pep:`236` - Back to the __future__"
 msgstr ":pep:`236` — Назад в __будущее__"
 
-#: ../../reference/simple_stmts.rst:1053
+#: ../../reference/simple_stmts.rst:1113
 msgid "The original proposal for the __future__ mechanism."
 msgstr "Первоначальное предложение механизма __future__."
 
-#: ../../reference/simple_stmts.rst:1059
+#: ../../reference/simple_stmts.rst:1119
 msgid "The :keyword:`!global` statement"
 msgstr "Инструкция :keyword:`!global`"
 
-#: ../../reference/simple_stmts.rst:1069
+#: ../../reference/simple_stmts.rst:1129
 msgid ""
 "The :keyword:`global` statement causes the listed identifiers to be "
 "interpreted as globals. It would be impossible to assign to a global "
@@ -1784,7 +1859,7 @@ msgstr ""
 "присвоение глобальной переменной было бы невозможно, хотя свободные "
 "переменные могут ссылаться на глобальные без объявления их как глобальных."
 
-#: ../../reference/simple_stmts.rst:1074
+#: ../../reference/simple_stmts.rst:1134
 msgid ""
 "The :keyword:`!global` statement applies to the entire current scope "
 "(module, function body or class definition). A :exc:`SyntaxError` is raised "
@@ -1796,7 +1871,7 @@ msgstr ""
 "или ей присваивается значение до её объявления как глобальной в этой "
 "области, выбрасывается исключение :exc:`SyntaxError`."
 
-#: ../../reference/simple_stmts.rst:1079
+#: ../../reference/simple_stmts.rst:1139
 msgid ""
 "At the module level, all variables are global, so a :keyword:`!global` "
 "statement has no effect. However, variables must still not be used or "
@@ -1809,7 +1884,7 @@ msgstr ""
 "значение до их объявления через :keyword:`!global`. Это ограничение смягчено "
 "в интерактивной консоли (:term:`REPL`)."
 
-#: ../../reference/simple_stmts.rst:1090
+#: ../../reference/simple_stmts.rst:1150
 msgid ""
 "**Programmer's note:** :keyword:`global` is a directive to the parser.  It "
 "applies only to code parsed at the same time as the :keyword:`!global` "
@@ -1829,11 +1904,11 @@ msgstr ""
 "global` из кода, содержащего вызов функции. То же самое относится к "
 "функциям :func:`eval` и :func:`compile`."
 
-#: ../../reference/simple_stmts.rst:1102
+#: ../../reference/simple_stmts.rst:1162
 msgid "The :keyword:`!nonlocal` statement"
 msgstr "Инструкция :keyword:`!nonlocal`"
 
-#: ../../reference/simple_stmts.rst:1110
+#: ../../reference/simple_stmts.rst:1170
 msgid ""
 "When the definition of a function or class is nested (enclosed) within the "
 "definitions of other functions, its nonlocal scopes are the local scopes of "
@@ -1854,7 +1929,7 @@ msgstr ""
 "нелокальной области или таких областей нет, выбрасывается "
 "исключение :exc:`SyntaxError`."
 
-#: ../../reference/simple_stmts.rst:1119
+#: ../../reference/simple_stmts.rst:1179
 msgid ""
 "The :keyword:`nonlocal` statement applies to the entire scope of a function "
 "or class body. A :exc:`SyntaxError` is raised if a variable is used or "
@@ -1865,15 +1940,15 @@ msgstr ""
 "значение до её объявления как нелокальной, выбрасывается "
 "исключение :exc:`SyntaxError`."
 
-#: ../../reference/simple_stmts.rst:1125
+#: ../../reference/simple_stmts.rst:1185
 msgid ":pep:`3104` - Access to Names in Outer Scopes"
 msgstr ":pep:`3104` — Доступ к именам во внешних областях видимости"
 
-#: ../../reference/simple_stmts.rst:1126
+#: ../../reference/simple_stmts.rst:1186
 msgid "The specification for the :keyword:`nonlocal` statement."
 msgstr "Спецификация инструкции :keyword:`nonlocal`."
 
-#: ../../reference/simple_stmts.rst:1128
+#: ../../reference/simple_stmts.rst:1188
 msgid ""
 "**Programmer's note:** :keyword:`nonlocal` is a directive to the parser and "
 "applies only to code parsed along with it.  See the note for "
@@ -1884,11 +1959,11 @@ msgstr ""
 "анализируется вместе с этой инструкцией. См. примечание к "
 "инструкции :keyword:`global`."
 
-#: ../../reference/simple_stmts.rst:1136
+#: ../../reference/simple_stmts.rst:1196
 msgid "The :keyword:`!type` statement"
 msgstr "Инструкция :keyword:`!type`"
 
-#: ../../reference/simple_stmts.rst:1143
+#: ../../reference/simple_stmts.rst:1203
 msgid ""
 "The :keyword:`!type` statement declares a type alias, which is an instance "
 "of :class:`typing.TypeAliasType`."
@@ -1896,19 +1971,19 @@ msgstr ""
 "Инструкция :keyword:`!type` объявляет псевдоним типа, который является "
 "экземпляром :class:`typing.TypeAliasType`."
 
-#: ../../reference/simple_stmts.rst:1146
+#: ../../reference/simple_stmts.rst:1206
 msgid "For example, the following statement creates a type alias::"
 msgstr "Например, следующая инструкция создаёт псевдоним типа::"
 
-#: ../../reference/simple_stmts.rst:1148
+#: ../../reference/simple_stmts.rst:1208
 msgid "type Point = tuple[float, float]"
 msgstr "type Point = tuple[float, float]"
 
-#: ../../reference/simple_stmts.rst:1150
+#: ../../reference/simple_stmts.rst:1210
 msgid "This code is roughly equivalent to::"
 msgstr "Этот код примерно эквивалентен следующему::"
 
-#: ../../reference/simple_stmts.rst:1152
+#: ../../reference/simple_stmts.rst:1212
 msgid ""
 "annotation-def VALUE_OF_Point():\n"
 "    return tuple[float, float]\n"
@@ -1918,7 +1993,7 @@ msgstr ""
 "    return tuple[float, float]\n"
 "Point = typing.TypeAliasType(\"Point\", VALUE_OF_Point())"
 
-#: ../../reference/simple_stmts.rst:1156
+#: ../../reference/simple_stmts.rst:1216
 msgid ""
 "``annotation-def`` indicates an :ref:`annotation scope <annotation-scopes>`, "
 "which behaves mostly like a function, but with several small differences."
@@ -1927,7 +2002,7 @@ msgstr ""
 "scopes>`, которая ведёт себя в основном как функция, но имеет несколько "
 "небольших отличий."
 
-#: ../../reference/simple_stmts.rst:1159
+#: ../../reference/simple_stmts.rst:1219
 msgid ""
 "The value of the type alias is evaluated in the annotation scope. It is not "
 "evaluated when the type alias is created, but only when the value is "
@@ -1941,7 +2016,7 @@ msgstr ""
 "evaluation`). Это позволяет псевдониму типа ссылаться на имена, которые ещё "
 "не определены."
 
-#: ../../reference/simple_stmts.rst:1165
+#: ../../reference/simple_stmts.rst:1225
 msgid ""
 "Type aliases may be made generic by adding a :ref:`type parameter list <type-"
 "params>` after the name. See :ref:`generic-type-aliases` for more."
@@ -1950,15 +2025,15 @@ msgstr ""
 "указать :ref:`список параметров типа <type-params>`. Подробнее "
 "см. :ref:`generic-type-aliases`."
 
-#: ../../reference/simple_stmts.rst:1168
+#: ../../reference/simple_stmts.rst:1228
 msgid ":keyword:`!type` is a :ref:`soft keyword <soft-keywords>`."
 msgstr ":keyword:`!type` — это :ref:`мягкое ключевое слово <soft-keywords>`."
 
-#: ../../reference/simple_stmts.rst:1174
+#: ../../reference/simple_stmts.rst:1234
 msgid ":pep:`695` - Type Parameter Syntax"
 msgstr ":pep:`695` — Синтаксис параметров типа"
 
-#: ../../reference/simple_stmts.rst:1175
+#: ../../reference/simple_stmts.rst:1235
 msgid ""
 "Introduced the :keyword:`!type` statement and syntax for generic classes and "
 "functions."
@@ -1977,9 +2052,9 @@ msgstr "простой"
 #: ../../reference/simple_stmts.rst:457 ../../reference/simple_stmts.rst:483
 #: ../../reference/simple_stmts.rst:520 ../../reference/simple_stmts.rst:556
 #: ../../reference/simple_stmts.rst:681 ../../reference/simple_stmts.rst:715
-#: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:975
-#: ../../reference/simple_stmts.rst:1061 ../../reference/simple_stmts.rst:1104
-#: ../../reference/simple_stmts.rst:1138
+#: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:1035
+#: ../../reference/simple_stmts.rst:1121 ../../reference/simple_stmts.rst:1164
+#: ../../reference/simple_stmts.rst:1198
 msgid "statement"
 msgstr "инструкция"
 
@@ -1993,7 +2068,7 @@ msgstr "выражение"
 msgid "list"
 msgstr "список"
 
-#: ../../reference/simple_stmts.rst:56 ../../reference/simple_stmts.rst:1085
+#: ../../reference/simple_stmts.rst:56 ../../reference/simple_stmts.rst:1145
 msgid "built-in function"
 msgstr "встроенная функция"
 
@@ -2059,13 +2134,13 @@ msgid "assignment"
 msgstr "присваивание"
 
 #: ../../reference/simple_stmts.rst:75 ../../reference/simple_stmts.rst:740
-#: ../../reference/simple_stmts.rst:797 ../../reference/simple_stmts.rst:1061
+#: ../../reference/simple_stmts.rst:797 ../../reference/simple_stmts.rst:1121
 msgid "binding"
 msgstr "связывание"
 
 #: ../../reference/simple_stmts.rst:75 ../../reference/simple_stmts.rst:457
 #: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:797
-#: ../../reference/simple_stmts.rst:1061
+#: ../../reference/simple_stmts.rst:1121
 msgid "name"
 msgstr "имя"
 
@@ -2088,8 +2163,8 @@ msgid "target"
 msgstr "цель"
 
 #: ../../reference/simple_stmts.rst:115 ../../reference/simple_stmts.rst:379
-#: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:1061
-#: ../../reference/simple_stmts.rst:1104
+#: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:1121
+#: ../../reference/simple_stmts.rst:1164
 msgid ", (comma)"
 msgstr ", (запятая)"
 
@@ -2263,7 +2338,7 @@ msgstr "del"
 msgid "deletion"
 msgstr "удаление"
 
-#: ../../reference/simple_stmts.rst:457 ../../reference/simple_stmts.rst:1061
+#: ../../reference/simple_stmts.rst:457 ../../reference/simple_stmts.rst:1121
 msgid "global"
 msgstr "global"
 
@@ -2416,42 +2491,42 @@ msgstr "относительный"
 msgid "lazy import"
 msgstr "ленивый импорт"
 
-#: ../../reference/simple_stmts.rst:929
+#: ../../reference/simple_stmts.rst:989
 msgid "__lazy_modules__"
 msgstr "__lazy_modules__"
 
-#: ../../reference/simple_stmts.rst:975
+#: ../../reference/simple_stmts.rst:1035
 msgid "future"
 msgstr "future"
 
-#: ../../reference/simple_stmts.rst:975
+#: ../../reference/simple_stmts.rst:1035
 msgid "__future__"
 msgstr "__future__"
 
-#: ../../reference/simple_stmts.rst:975
+#: ../../reference/simple_stmts.rst:1035
 msgid "future statement"
 msgstr "инструкция будущих возможностей"
 
-#: ../../reference/simple_stmts.rst:1061 ../../reference/simple_stmts.rst:1104
+#: ../../reference/simple_stmts.rst:1121 ../../reference/simple_stmts.rst:1164
 msgid "identifier list"
 msgstr "список идентификаторов"
 
-#: ../../reference/simple_stmts.rst:1085
+#: ../../reference/simple_stmts.rst:1145
 msgid "exec"
 msgstr "exec"
 
-#: ../../reference/simple_stmts.rst:1085
+#: ../../reference/simple_stmts.rst:1145
 msgid "eval"
 msgstr "eval"
 
-#: ../../reference/simple_stmts.rst:1085
+#: ../../reference/simple_stmts.rst:1145
 msgid "compile"
 msgstr "compile"
 
-#: ../../reference/simple_stmts.rst:1104
+#: ../../reference/simple_stmts.rst:1164
 msgid "nonlocal"
 msgstr "nonlocal"
 
-#: ../../reference/simple_stmts.rst:1138
+#: ../../reference/simple_stmts.rst:1198
 msgid "type"
 msgstr "тип"

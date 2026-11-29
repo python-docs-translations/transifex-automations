@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 21:54+0000\n"
+"POT-Creation-Date: 2026-11-29 21:30+0000\n"
 "PO-Revision-Date: 2025-09-16 00:02+0000\n"
 "Last-Translator: Inada Naoki <songofacandy@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/python-doc/teams/5390/"
@@ -563,26 +563,52 @@ msgstr ":pep:`667`"
 
 #: ../../library/types.rst:348
 msgid ""
-"The type of lazy import proxy objects. These objects are created when a "
-"module is lazily imported and serve as placeholders until the module is "
-"actually accessed. This type can be used to detect lazy imports "
-"programmatically."
+"The type of :ref:`lazy import proxies <lazy-imports>`. A proxy represents a "
+"module or an imported attribute until resolution. You cannot create "
+"instances of this type directly."
 msgstr ""
-"遅延インポートのプロキシオブジェクトの型です。\n"
-"これらのオブジェクトはモジュールが遅延インポートされたときに作成され、実際に"
-"モジュールにアクセスするまでプレースホルダーとして機能します。\n"
-"この型を使うと、プログラムで遅延インポートを検出できます。"
 
-#: ../../library/types.rst:355
-msgid ":pep:`810`"
-msgstr ":pep:`810`"
-
-#: ../../library/types.rst:359
-msgid "Reify the lazy import and return the \"real\" object being imported."
+#: ../../library/types.rst:352
+msgid ""
+"A direct read of an imported global name resolves its proxy. Access "
+"through :func:`globals` or :attr:`module.__dict__` returns the proxy itself::"
 msgstr ""
-"遅延インポートを実行し、インポートされる「実際の」オブジェクトを返します。"
 
-#: ../../library/types.rst:364
+#: ../../library/types.rst:356
+msgid ""
+"import types\n"
+"lazy import json\n"
+"\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # True\n"
+"json.dumps({\"key\": \"value\"})  # Resolves the import.\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # False"
+msgstr ""
+
+#: ../../library/types.rst:365
+msgid ":ref:`lazy-imports`"
+msgstr ""
+
+#: ../../library/types.rst:369
+msgid ""
+"Resolve the lazy import and return the imported module or attribute. This "
+"method can leave the proxy in its namespace. To replace the proxy "
+"explicitly, assign the result to the imported name::"
+msgstr ""
+
+#: ../../library/types.rst:373
+msgid ""
+"lazy import json\n"
+"json = globals()[\"json\"].resolve()"
+msgstr ""
+
+#: ../../library/types.rst:376
+msgid ""
+"Each call to :func:`!resolve` call does a fresh import. The proxy itself "
+"does not store :func:`!resolve`'s result, relying on the import mechanism to "
+"use :attr:`sys.modules` to reuse modules that have already been imported."
+msgstr ""
+
+#: ../../library/types.rst:383
 msgid ""
 "The type of objects defined in extension modules with ``PyGetSetDef``, such "
 "as :attr:`FrameType.f_locals <frame.f_locals>` or ``array.array.typecode``. "
@@ -597,7 +623,7 @@ msgstr ""
 ":class:`property` 型と同じ目的を持ちますが、拡張モジュールで定義されたクラス"
 "用です。"
 
-#: ../../library/types.rst:373
+#: ../../library/types.rst:392
 msgid ""
 "The type of objects defined in extension modules with ``PyMemberDef``, such "
 "as ``datetime.timedelta.days``.  This type is used as descriptor for simple "
@@ -612,7 +638,7 @@ msgstr ""
 ":class:`property` 型と同じ目的を持ちますが、拡張モジュールで定義されたクラス"
 "用です。"
 
-#: ../../library/types.rst:378
+#: ../../library/types.rst:397
 msgid ""
 "In addition, when a class is defined with a :attr:`~object.__slots__` "
 "attribute, then for each slot, an instance of :class:`!MemberDescriptorType` "
@@ -625,7 +651,7 @@ msgstr ""
 "これにより、スロットがクラスの :attr:`~type.__dict__` に現れるようになりま"
 "す。"
 
-#: ../../library/types.rst:384
+#: ../../library/types.rst:403
 msgid ""
 "In other implementations of Python, this type may be identical to "
 "``GetSetDescriptorType``."
@@ -633,7 +659,7 @@ msgstr ""
 "Pythonの他の実装では、この型は ``GetSetDescriptorType`` と同じかもしれませ"
 "ん。"
 
-#: ../../library/types.rst:389
+#: ../../library/types.rst:408
 msgid ""
 "Read-only proxy of a mapping. It provides a dynamic view on the mapping's "
 "entries, which means that when the mapping changes, the view reflects these "
@@ -643,7 +669,7 @@ msgstr ""
 "ビューを提供します。つまり、マッピングが変わった場合にビューがこれらの変更を"
 "反映するということです。"
 
-#: ../../library/types.rst:393
+#: ../../library/types.rst:412
 msgid ""
 ":class:`!MappingProxyType`\\s are :ref:`generic <generics>` over two types, "
 "signifying (respectively) the types of the underlying mapping's keys and "
@@ -653,7 +679,7 @@ msgstr ""
 "<generics>` です。\n"
 "型引数は順に、元になったマッピングのキーと値の型を表します。"
 
-#: ../../library/types.rst:401
+#: ../../library/types.rst:420
 msgid ""
 "Updated to support the new union (``|``) operator from :pep:`584`, which "
 "simply delegates to the underlying mapping."
@@ -661,14 +687,14 @@ msgstr ""
 ":pep:`584` の新しい和集合演算子 (``|``) に対応しました。\n"
 "演算はそのまま元になったマッピングに委譲します。"
 
-#: ../../library/types.rst:406
+#: ../../library/types.rst:425
 msgid ""
 "Return ``True`` if the underlying mapping has a key *key*, else ``False``."
 msgstr ""
 "元になったマッピングが *key* というキーを持っている場合 ``True`` を返します。"
 "そうでなければ ``False`` を返します。"
 
-#: ../../library/types.rst:411
+#: ../../library/types.rst:430
 msgid ""
 "Return the item of the underlying mapping with key *key*.  Raises "
 "a :exc:`KeyError` if *key* is not in the underlying mapping."
@@ -676,7 +702,7 @@ msgstr ""
 "元になったマッピングの *key* というキーに対応するアイテムを返します。 *key* "
 "が存在しなければ、 :exc:`KeyError` が発生します。"
 
-#: ../../library/types.rst:416
+#: ../../library/types.rst:435
 msgid ""
 "Return an iterator over the keys of the underlying mapping.  This is a "
 "shortcut for ``iter(proxy.keys())``."
@@ -684,15 +710,15 @@ msgstr ""
 "元になったマッピングのキーを列挙するイテレータを返します。これは "
 "``iter(proxy.keys())`` のショートカットです。"
 
-#: ../../library/types.rst:421
+#: ../../library/types.rst:440
 msgid "Return the number of items in the underlying mapping."
 msgstr "元になったマッピングに含まれるアイテムの数を返します。"
 
-#: ../../library/types.rst:425
+#: ../../library/types.rst:444
 msgid "Return a shallow copy of the underlying mapping."
 msgstr "元になったマッピングの浅いコピーを返します。"
 
-#: ../../library/types.rst:429
+#: ../../library/types.rst:448
 msgid ""
 "Return the value for *key* if *key* is in the underlying mapping, else "
 "*default*.  If *default* is not given, it defaults to ``None``, so that this "
@@ -703,38 +729,38 @@ msgstr ""
 "ト値の ``None`` になります。そのため、このメソッドが :exc:`KeyError` を発生さ"
 "せることはありません。"
 
-#: ../../library/types.rst:435
+#: ../../library/types.rst:454
 msgid ""
 "Return a new view of the underlying mapping's items (``(key, value)`` pairs)."
 msgstr ""
 "元になったマッピングの items (``(key, value)`` ペアの列) に対する新しいビュー"
 "を返します。"
 
-#: ../../library/types.rst:440
+#: ../../library/types.rst:459
 msgid "Return a new view of the underlying mapping's keys."
 msgstr "元になったマッピングの keys に対する新しいビューを返します。"
 
-#: ../../library/types.rst:444
+#: ../../library/types.rst:463
 msgid "Return a new view of the underlying mapping's values."
 msgstr "元になったマッピングの values に対する新しいビューを返します。"
 
-#: ../../library/types.rst:448
+#: ../../library/types.rst:467
 msgid "Return a reverse iterator over the keys of the underlying mapping."
 msgstr "元になったマッピングのキーを逆順にたどるイテレータを返します。"
 
-#: ../../library/types.rst:454
+#: ../../library/types.rst:473
 msgid "Return a hash of the underlying mapping."
 msgstr "元になったマッピングのハッシュ値を返します。"
 
-#: ../../library/types.rst:460
+#: ../../library/types.rst:479
 msgid "The type of :ref:`capsule objects <capsules>`."
 msgstr ":ref:`カプセルオブジェクト <capsules>` の型です。"
 
-#: ../../library/types.rst:466
+#: ../../library/types.rst:485
 msgid "Additional Utility Classes and Functions"
 msgstr "追加のユーティリティクラスと関数"
 
-#: ../../library/types.rst:470
+#: ../../library/types.rst:489
 msgid ""
 "A simple :class:`object` subclass that provides attribute access to its "
 "namespace, as well as a meaningful repr."
@@ -742,7 +768,7 @@ msgstr ""
 "名前空間への属性アクセスに加えて意味のある repr を提供するための、単純"
 "な :class:`object` サブクラスです。"
 
-#: ../../library/types.rst:473
+#: ../../library/types.rst:492
 msgid ""
 "Unlike :class:`object`, with :class:`!SimpleNamespace` you can add and "
 "remove attributes."
@@ -750,7 +776,7 @@ msgstr ""
 ":class:`object` とは異なり、:class:`!SimpleNamespace` では属性を追加したり削"
 "除したりできます。"
 
-#: ../../library/types.rst:476
+#: ../../library/types.rst:495
 msgid ""
 ":py:class:`SimpleNamespace` objects may be initialized in the same way "
 "as :class:`dict`: either with keyword arguments, with a single positional "
@@ -771,11 +797,11 @@ msgstr ""
 "ラブル <iterable>` オブジェクトを指定できます。\n"
 "これらのキーはすべて文字列でなければなりません。"
 
-#: ../../library/types.rst:487
+#: ../../library/types.rst:506
 msgid "The type is roughly equivalent to the following code::"
 msgstr "この型は以下のコードとほぼ等価です::"
 
-#: ../../library/types.rst:489
+#: ../../library/types.rst:508
 msgid ""
 "class SimpleNamespace:\n"
 "    def __init__(self, mapping_or_iterable=(), /, **kwargs):\n"
@@ -807,7 +833,7 @@ msgstr ""
 "           return self.__dict__ == other.__dict__\n"
 "        return NotImplemented"
 
-#: ../../library/types.rst:503
+#: ../../library/types.rst:522
 msgid ""
 "``SimpleNamespace`` may be useful as a replacement for ``class NS: pass``. "
 "However, for a structured record type use :func:`~collections.namedtuple` "
@@ -817,14 +843,14 @@ msgstr ""
 "ません。ですが、構造化されたレコード型に対しては、これよりはむし"
 "ろ :func:`~collections.namedtuple` を使用してください。"
 
-#: ../../library/types.rst:507
+#: ../../library/types.rst:526
 msgid ""
 ":class:`!SimpleNamespace` objects are supported by :func:`copy.replace`."
 msgstr ""
 ":func:`copy.replace` は :class:`!SimpleNamespace` オブジェクトに対応していま"
 "す。"
 
-#: ../../library/types.rst:511
+#: ../../library/types.rst:530
 msgid ""
 "Attribute order in the repr changed from alphabetical to insertion (like "
 "``dict``)."
@@ -832,15 +858,15 @@ msgstr ""
 "repr での属性の順序が、アルファベット順から (``dict`` と同じ) 挿入順に変わり"
 "ました。"
 
-#: ../../library/types.rst:515
+#: ../../library/types.rst:534
 msgid "Added support for an optional positional argument."
 msgstr "省略可能な位置引数に対応しました。"
 
-#: ../../library/types.rst:520
+#: ../../library/types.rst:539
 msgid "Route attribute access on a class to :meth:`~object.__getattr__`."
 msgstr ""
 
-#: ../../library/types.rst:522
+#: ../../library/types.rst:541
 msgid ""
 "This is a descriptor, used to define attributes that act differently when "
 "accessed through an instance and through a class.  Instance access remains "
@@ -849,7 +875,7 @@ msgid ""
 "raising :exc:`AttributeError`."
 msgstr ""
 
-#: ../../library/types.rst:527
+#: ../../library/types.rst:546
 msgid ""
 "This allows one to have properties active on an instance, and have virtual "
 "attributes on the class with the same name (see :class:`enum.Enum` for an "
@@ -858,11 +884,11 @@ msgstr ""
 "これによって、インスタンス上で有効なプロパティを持ち、クラス上で同名の仮想属"
 "性を持つことができます (例については :class:`enum.Enum` を参照してください)。"
 
-#: ../../library/types.rst:534
+#: ../../library/types.rst:553
 msgid "Coroutine Utility Functions"
 msgstr "コルーチンユーティリティ関数"
 
-#: ../../library/types.rst:538
+#: ../../library/types.rst:557
 msgid ""
 "This function transforms a :term:`generator` function into "
 "a :term:`coroutine function` which returns a generator-based coroutine. The "
@@ -879,12 +905,12 @@ msgstr ""
 "ただし、必ずしも :meth:`~object.__await__` メソッドを実装しているとは限りませ"
 "ん。"
 
-#: ../../library/types.rst:545
+#: ../../library/types.rst:564
 msgid "If *gen_func* is a generator function, it will be modified in-place."
 msgstr ""
 "*gen_func* がジェネレータ関数の場合、その関数をインプレースに変更します。"
 
-#: ../../library/types.rst:547
+#: ../../library/types.rst:566
 msgid ""
 "If *gen_func* is not a generator function, it will be wrapped. If it returns "
 "an instance of :class:`collections.abc.Generator`, the instance will be "
