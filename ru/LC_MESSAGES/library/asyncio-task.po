@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 18:01+0000\n"
+"POT-Creation-Date: 2026-12-10 04:46+0000\n"
 "PO-Revision-Date: 2025-09-16 00:00+0000\n"
 "Last-Translator: python-doc bot, 2025\n"
 "Language-Team: Russian (https://app.transifex.com/python-doc/teams/5390/"
@@ -611,11 +611,11 @@ msgid ""
 "        tg.create_task(some_coro(param=i))"
 msgstr ""
 
-#: ../../library/asyncio-task.rst:304 ../../library/asyncio-task.rst:1265
+#: ../../library/asyncio-task.rst:304 ../../library/asyncio-task.rst:1275
 msgid "Added the *name* parameter."
 msgstr "Добавлен параметр *имя*."
 
-#: ../../library/asyncio-task.rst:307 ../../library/asyncio-task.rst:1272
+#: ../../library/asyncio-task.rst:307 ../../library/asyncio-task.rst:1282
 msgid "Added the *context* parameter."
 msgstr "Добавлен параметр *context*."
 
@@ -1915,21 +1915,17 @@ msgstr ""
 
 #: ../../library/asyncio-task.rst:1040
 msgid ""
-"This coroutine function is primarily intended to be used for executing IO-"
-"bound functions/methods that would otherwise block the event loop if they "
-"were run in the main thread. For example::"
+"This coroutine function is primarily intended to be used for "
+"executing :term:`I/O-bound` functions/methods that would otherwise block the "
+"event loop if they were run in the main thread. For example::"
 msgstr ""
-"Эта функция сопрограммы в первую очередь предназначена для выполнения "
-"функций/методов, связанных с вводом-выводом, которые в противном случае "
-"заблокировали бы цикл событий, если бы они были запущены в основном потоке. "
-"Например::"
 
-#: ../../library/asyncio-task.rst:1044
+#: ../../library/asyncio-task.rst:1045
 msgid ""
 "def blocking_io():\n"
 "    print(f\"start blocking_io at {time.strftime('%X')}\")\n"
 "    # Note that time.sleep() can be replaced with any blocking\n"
-"    # IO-bound operation, such as file operations.\n"
+"    # I/O-bound operation, such as file operations.\n"
 "    time.sleep(1)\n"
 "    print(f\"blocking_io complete at {time.strftime('%X')}\")\n"
 "\n"
@@ -1952,33 +1948,8 @@ msgid ""
 "# blocking_io complete at 19:50:54\n"
 "# finished main at 19:50:54"
 msgstr ""
-"def blocking_io():\n"
-"    print(f\"start blocking_io at {time.strftime('%X')}\")\n"
-"    # Note that time.sleep() can be replaced with any blocking\n"
-"    # IO-bound operation, such as file operations.\n"
-"    time.sleep(1)\n"
-"    print(f\"blocking_io complete at {time.strftime('%X')}\")\n"
-"\n"
-"async def main():\n"
-"    print(f\"started main at {time.strftime('%X')}\")\n"
-"\n"
-"    await asyncio.gather(\n"
-"        asyncio.to_thread(blocking_io),\n"
-"        asyncio.sleep(1))\n"
-"\n"
-"    print(f\"finished main at {time.strftime('%X')}\")\n"
-"\n"
-"\n"
-"asyncio.run(main())\n"
-"\n"
-"# Expected output:\n"
-"#\n"
-"# started main at 19:50:53\n"
-"# start blocking_io at 19:50:53\n"
-"# blocking_io complete at 19:50:54\n"
-"# finished main at 19:50:54"
 
-#: ../../library/asyncio-task.rst:1070
+#: ../../library/asyncio-task.rst:1071
 msgid ""
 "Directly calling ``blocking_io()`` in any coroutine would block the event "
 "loop for its duration, resulting in an additional 1 second of run time. "
@@ -1990,28 +1961,31 @@ msgstr ""
 "секунде выполнения. Вместо этого, используя asyncio.to_thread(), мы можем "
 "запустить его в отдельном потоке, не блокируя цикл событий."
 
-#: ../../library/asyncio-task.rst:1077
+#: ../../library/asyncio-task.rst:1078
 msgid ""
-"Due to the :term:`GIL`, ``asyncio.to_thread()`` can typically only be used "
-"to make IO-bound functions non-blocking. However, for extension modules that "
-"release the GIL or alternative Python implementations that don't have one, "
-"``asyncio.to_thread()`` can also be used for CPU-bound functions."
+"``asyncio.to_thread()`` lets the event loop keep running while *func* runs "
+"in another thread. With the :term:`GIL` enabled, the two threads take turns "
+"running Python code, and a thread running a :term:`CPU-bound` function slows "
+"the event loop down. The event loop is not slowed down while the function is "
+"in a call that releases the GIL, which long-running calls into :term:`native "
+"code` often do. With the GIL disabled on the :term:`free-threaded build`, "
+"the two threads do not have to take turns, and several CPU-bound functions "
+"can make progress in :term:`parallel <parallelism>` with the event loop. "
+"Also see the interpreter pool example in :meth:`loop.run_in_executor() "
+"<asyncio.loop.run_in_executor>`, which shows how to run CPU-bound code "
+"using :ref:`subinterpreters <interp-concurrency>` in parallel with the event "
+"loop."
 msgstr ""
-"Из-за :term:`GIL`, ``asyncio.to_thread()`` обычно можно использовать только "
-"для того, чтобы сделать неблокирующими функции, связанные с вводом-выводом. "
-"Однако для модулей расширения, выпускающих GIL, или альтернативных "
-"реализаций Python, у которых его нет, asyncio.to_thread() также можно "
-"использовать для функций, связанных с ЦП."
 
-#: ../../library/asyncio-task.rst:1086
+#: ../../library/asyncio-task.rst:1096
 msgid "Scheduling from other threads"
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1090
+#: ../../library/asyncio-task.rst:1100
 msgid "Submit a coroutine to the given event loop.  Thread-safe."
 msgstr "Отправьте сопрограмму в данный цикл событий. Потокобезопасный."
 
-#: ../../library/asyncio-task.rst:1092
+#: ../../library/asyncio-task.rst:1102
 msgid ""
 "Return a :class:`concurrent.futures.Future` to wait for the result from "
 "another OS thread."
@@ -2019,7 +1993,7 @@ msgstr ""
 "Верните :class:`concurrent.futures.Future`, чтобы дождаться результата из "
 "другого потока ОС."
 
-#: ../../library/asyncio-task.rst:1095
+#: ../../library/asyncio-task.rst:1105
 msgid ""
 "This function is meant to be called from a different OS thread than the one "
 "where the event loop is running.  Example::"
@@ -2027,7 +2001,7 @@ msgstr ""
 "Эта функция предназначена для вызова из другого потока ОС, отличного от "
 "того, в котором выполняется цикл событий. Пример::"
 
-#: ../../library/asyncio-task.rst:1098
+#: ../../library/asyncio-task.rst:1108
 msgid ""
 "def in_thread(loop: asyncio.AbstractEventLoop) -> None:\n"
 "    # Run some blocking IO\n"
@@ -2051,11 +2025,11 @@ msgid ""
 "    await asyncio.to_thread(in_thread, loop)"
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1118
+#: ../../library/asyncio-task.rst:1128
 msgid "It's also possible to run the other way around.  Example::"
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1120
+#: ../../library/asyncio-task.rst:1130
 msgid ""
 "@contextlib.contextmanager\n"
 "def loop_in_thread() -> Generator[asyncio.AbstractEventLoop]:\n"
@@ -2091,7 +2065,7 @@ msgid ""
 "    assert future.result(timeout=2) == 3"
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1152
+#: ../../library/asyncio-task.rst:1162
 msgid ""
 "If an exception is raised in the coroutine, the returned Future will be "
 "notified.  It can also be used to cancel the task in the event loop::"
@@ -2099,7 +2073,7 @@ msgstr ""
 "Если в сопрограмме возникает исключение, возвращаемое Future будет "
 "уведомлено. Его также можно использовать для отмены задачи в цикле событий:"
 
-#: ../../library/asyncio-task.rst:1156
+#: ../../library/asyncio-task.rst:1166
 msgid ""
 "try:\n"
 "    result = future.result(timeout)\n"
@@ -2121,7 +2095,7 @@ msgstr ""
 "else:\n"
 "    print(f'The coroutine returned: {result!r}')"
 
-#: ../../library/asyncio-task.rst:1166
+#: ../../library/asyncio-task.rst:1176
 msgid ""
 "See the :ref:`concurrency and multithreading <asyncio-multithreading>` "
 "section of the documentation."
@@ -2129,7 +2103,7 @@ msgstr ""
 "См. раздел документации о :ref:`параллелизме и многопоточности <asyncio-"
 "multithreading>`."
 
-#: ../../library/asyncio-task.rst:1169
+#: ../../library/asyncio-task.rst:1179
 msgid ""
 "Unlike other asyncio functions this function requires the *loop* argument to "
 "be passed explicitly."
@@ -2137,11 +2111,11 @@ msgstr ""
 "В отличие от других функций asyncio, эта функция требует явной передачи "
 "аргумента *loop*."
 
-#: ../../library/asyncio-task.rst:1176
+#: ../../library/asyncio-task.rst:1186
 msgid "Introspection"
 msgstr "самоанализ"
 
-#: ../../library/asyncio-task.rst:1181
+#: ../../library/asyncio-task.rst:1191
 msgid ""
 "Return the currently running :class:`Task` instance, or ``None`` if no task "
 "is running."
@@ -2149,7 +2123,7 @@ msgstr ""
 "Возвращает текущий запущенный экземпляр :class:`Task` или ``None``, если ни "
 "одна задача не выполняется."
 
-#: ../../library/asyncio-task.rst:1184
+#: ../../library/asyncio-task.rst:1194
 msgid ""
 "If *loop* is ``None`` :func:`get_running_loop` is used to get the current "
 "loop."
@@ -2157,13 +2131,13 @@ msgstr ""
 "Если *loop* имеет значение ``None``, для получения текущего цикла "
 "используется :func:`get_running_loop`."
 
-#: ../../library/asyncio-task.rst:1192
+#: ../../library/asyncio-task.rst:1202
 msgid "Return a set of not yet finished :class:`Task` objects run by the loop."
 msgstr ""
 "Возвращает набор еще не завершенных объектов :class:`Task`, запущенных в "
 "цикле."
 
-#: ../../library/asyncio-task.rst:1195
+#: ../../library/asyncio-task.rst:1205
 msgid ""
 "If *loop* is ``None``, :func:`get_running_loop` is used for getting current "
 "loop."
@@ -2171,15 +2145,15 @@ msgstr ""
 "Если *loop* равен ``None``, для получения текущего цикла "
 "используется :func:`get_running_loop`."
 
-#: ../../library/asyncio-task.rst:1203
+#: ../../library/asyncio-task.rst:1213
 msgid "Return ``True`` if *obj* is a coroutine object."
 msgstr "Верните ``True``, если *obj* является объектом сопрограммы."
 
-#: ../../library/asyncio-task.rst:1210
+#: ../../library/asyncio-task.rst:1220
 msgid "Task object"
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1214
+#: ../../library/asyncio-task.rst:1224
 msgid ""
 "A :class:`Future-like <Future>` object that runs a Python :ref:`coroutine "
 "<coroutine>`.  Not thread-safe."
@@ -2187,7 +2161,7 @@ msgstr ""
 ":class:`Future-подобный объект <Future>`, который запускает "
 "Python :ref:`coroutine <coroutine>`. Не потокобезопасный."
 
-#: ../../library/asyncio-task.rst:1217
+#: ../../library/asyncio-task.rst:1227
 msgid ""
 "Tasks are used to run coroutines in event loops. If a coroutine awaits on a "
 "Future, the Task suspends the execution of the coroutine and waits for the "
@@ -2199,7 +2173,7 @@ msgstr ""
 "сопрограммы и ожидает завершения Future. Когда Future *done*, выполнение "
 "обернутой сопрограммы возобновляется."
 
-#: ../../library/asyncio-task.rst:1223
+#: ../../library/asyncio-task.rst:1233
 msgid ""
 "Event loops use cooperative scheduling: an event loop runs one Task at a "
 "time.  While a Task awaits for the completion of a Future, the event loop "
@@ -2209,7 +2183,7 @@ msgstr ""
 "одну задачу за раз. Пока Задача ожидает завершения Будущего, цикл событий "
 "запускает другие Задачи, обратные вызовы или выполняет операции ввода-вывода."
 
-#: ../../library/asyncio-task.rst:1228
+#: ../../library/asyncio-task.rst:1238
 msgid ""
 "Use the high-level :func:`asyncio.create_task` function to create Tasks, or "
 "the low-level :meth:`loop.create_task` or :func:`ensure_future` functions.  "
@@ -2220,7 +2194,7 @@ msgstr ""
 "или :func:`ensure_future`. Создание экземпляров задач вручную не "
 "рекомендуется."
 
-#: ../../library/asyncio-task.rst:1233
+#: ../../library/asyncio-task.rst:1243
 msgid ""
 "To cancel a running Task use the :meth:`cancel` method.  Calling it will "
 "cause the Task to throw a :exc:`CancelledError` exception into the wrapped "
@@ -2228,7 +2202,7 @@ msgid ""
 "cancellation, the awaited object will be cancelled."
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1238
+#: ../../library/asyncio-task.rst:1248
 msgid ""
 ":meth:`cancelled` can be used to check if the Task was cancelled. The method "
 "returns ``True`` if the wrapped coroutine did not suppress "
@@ -2238,7 +2212,7 @@ msgstr ""
 "отменена. Метод возвращает True, если обернутая сопрограмма не подавила "
 "исключение :exc:`CancelledError` и была фактически отменена."
 
-#: ../../library/asyncio-task.rst:1243
+#: ../../library/asyncio-task.rst:1253
 msgid ""
 ":class:`asyncio.Task` inherits from :class:`Future` all of its APIs "
 "except :meth:`Future.set_result` and :meth:`Future.set_exception`."
@@ -2246,7 +2220,7 @@ msgstr ""
 ":class:`asyncio.Task` наследует от :class:`Future` все его API, "
 "кроме :meth:`Future.set_result` и :meth:`Future.set_Exception`."
 
-#: ../../library/asyncio-task.rst:1247
+#: ../../library/asyncio-task.rst:1257
 msgid ""
 "An optional keyword-only *context* argument allows specifying a "
 "custom :class:`contextvars.Context` for the *coro* to run in. If no "
@@ -2258,7 +2232,7 @@ msgstr ""
 "*coro*. Если *context* не указан, Задача копирует текущий контекст и позже "
 "запускает свою сопрограмму в скопированный контекст."
 
-#: ../../library/asyncio-task.rst:1252
+#: ../../library/asyncio-task.rst:1262
 msgid ""
 "An optional keyword-only *eager_start* argument allows eagerly starting the "
 "execution of the :class:`asyncio.Task` at task creation time. If set to "
@@ -2274,17 +2248,17 @@ msgstr ""
 "в первый раз. Если сопрограмма возвращается или вызывается без блокировки, "
 "задача будет быстро завершена и планирование цикла событий будет пропущено."
 
-#: ../../library/asyncio-task.rst:1259
+#: ../../library/asyncio-task.rst:1269
 msgid ""
 "Tasks are :ref:`generic <generics>` over the return type of their wrapped "
 "coroutines."
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1262
+#: ../../library/asyncio-task.rst:1272
 msgid "Added support for the :mod:`contextvars` module."
 msgstr "Добавлена ​​поддержка модуля :mod:`contextvars`."
 
-#: ../../library/asyncio-task.rst:1268
+#: ../../library/asyncio-task.rst:1278
 msgid ""
 "Deprecation warning is emitted if *loop* is not specified and there is no "
 "running event loop."
@@ -2292,15 +2266,15 @@ msgstr ""
 "Предупреждение об устаревании выдается, если *loop* не указан и нет "
 "работающего цикла событий."
 
-#: ../../library/asyncio-task.rst:1275
+#: ../../library/asyncio-task.rst:1285
 msgid "Added the *eager_start* parameter."
 msgstr "Добавлен параметр *eager_start*."
 
-#: ../../library/asyncio-task.rst:1280
+#: ../../library/asyncio-task.rst:1290
 msgid "Return ``True`` if the Task is *done*."
 msgstr "Верните ``True``, если Задача *done*."
 
-#: ../../library/asyncio-task.rst:1282
+#: ../../library/asyncio-task.rst:1292
 msgid ""
 "A Task is *done* when the wrapped coroutine either returned a value, raised "
 "an exception, or the Task was cancelled."
@@ -2308,11 +2282,11 @@ msgstr ""
 "Задача считается *выполненной*, когда обернутая сопрограмма либо вернула "
 "значение, вызвала исключение, либо Задача была отменена."
 
-#: ../../library/asyncio-task.rst:1287
+#: ../../library/asyncio-task.rst:1297
 msgid "Return the result of the Task."
 msgstr "Вернуть результат задачи."
 
-#: ../../library/asyncio-task.rst:1289
+#: ../../library/asyncio-task.rst:1299
 msgid ""
 "If the Task is *done*, the result of the wrapped coroutine is returned (or "
 "if the coroutine raised an exception, that exception is re-raised.)"
@@ -2320,7 +2294,7 @@ msgstr ""
 "Если Задача *done*, возвращается результат обернутой сопрограммы (или, если "
 "сопрограмма вызвала исключение, это исключение вызывается повторно.)"
 
-#: ../../library/asyncio-task.rst:1293 ../../library/asyncio-task.rst:1307
+#: ../../library/asyncio-task.rst:1303 ../../library/asyncio-task.rst:1317
 msgid ""
 "If the Task has been *cancelled*, this method raises a :exc:`CancelledError` "
 "exception."
@@ -2328,7 +2302,7 @@ msgstr ""
 "Если Задача была *отменена*, этот метод вызывает "
 "исключение :exc:`CancelledError`."
 
-#: ../../library/asyncio-task.rst:1296
+#: ../../library/asyncio-task.rst:1306
 msgid ""
 "If the Task's result isn't yet available, this method raises "
 "an :exc:`InvalidStateError` exception."
@@ -2336,11 +2310,11 @@ msgstr ""
 "Если результат Задачи еще недоступен, этот метод вызывает "
 "исключение :exc:`InvalidStateError`."
 
-#: ../../library/asyncio-task.rst:1301
+#: ../../library/asyncio-task.rst:1311
 msgid "Return the exception of the Task."
 msgstr "Вернуть исключение задачи."
 
-#: ../../library/asyncio-task.rst:1303
+#: ../../library/asyncio-task.rst:1313
 msgid ""
 "If the wrapped coroutine raised an exception that exception is returned.  If "
 "the wrapped coroutine returned normally this method returns ``None``."
@@ -2348,7 +2322,7 @@ msgstr ""
 "Если обернутая сопрограмма вызвала исключение, это исключение возвращается. "
 "Если обернутая сопрограмма вернулась нормально, этот метод возвращает None."
 
-#: ../../library/asyncio-task.rst:1310
+#: ../../library/asyncio-task.rst:1320
 msgid ""
 "If the Task isn't *done* yet, this method raises an :exc:`InvalidStateError` "
 "exception."
@@ -2356,29 +2330,29 @@ msgstr ""
 "Если Задача еще не *выполнена*, этот метод вызывает "
 "исключение :exc:`InvalidStateError`."
 
-#: ../../library/asyncio-task.rst:1315
+#: ../../library/asyncio-task.rst:1325
 msgid "Add a callback to be run when the Task is *done*."
 msgstr ""
 "Добавьте обратный вызов, который будет выполняться, когда Задача *выполнена*."
 
-#: ../../library/asyncio-task.rst:1317 ../../library/asyncio-task.rst:1326
+#: ../../library/asyncio-task.rst:1327 ../../library/asyncio-task.rst:1336
 msgid "This method should only be used in low-level callback-based code."
 msgstr ""
 "Этот метод следует использовать только в низкоуровневом коде, основанном на "
 "обратном вызове."
 
-#: ../../library/asyncio-task.rst:1319
+#: ../../library/asyncio-task.rst:1329
 msgid ""
 "See the documentation of :meth:`Future.add_done_callback` for more details."
 msgstr ""
 "Дополнительную информацию смотрите в "
 "документации :meth:`Future.add_done_callback`."
 
-#: ../../library/asyncio-task.rst:1324
+#: ../../library/asyncio-task.rst:1334
 msgid "Remove *callback* from the callbacks list."
 msgstr "Удалите *callback* из списка обратных вызовов."
 
-#: ../../library/asyncio-task.rst:1328
+#: ../../library/asyncio-task.rst:1338
 msgid ""
 "See the documentation of :meth:`Future.remove_done_callback` for more "
 "details."
@@ -2386,11 +2360,11 @@ msgstr ""
 "Дополнительную информацию смотрите в "
 "документации :meth:`Future.remove_done_callback`."
 
-#: ../../library/asyncio-task.rst:1333
+#: ../../library/asyncio-task.rst:1343
 msgid "Return the list of stack frames for this Task."
 msgstr "Верните список кадров стека для этой задачи."
 
-#: ../../library/asyncio-task.rst:1335
+#: ../../library/asyncio-task.rst:1345
 msgid ""
 "If the wrapped coroutine is not done, this returns the stack where it is "
 "suspended.  If the coroutine has completed successfully or was cancelled, "
@@ -2402,16 +2376,16 @@ msgstr ""
 "возвращается пустой список. Если сопрограмма была прервана из-за исключения, "
 "возвращается список кадров обратной трассировки."
 
-#: ../../library/asyncio-task.rst:1341
+#: ../../library/asyncio-task.rst:1351
 msgid "The frames are always ordered from oldest to newest."
 msgstr ""
 "Кадры всегда располагаются в порядке от самого старого к самому новому."
 
-#: ../../library/asyncio-task.rst:1343
+#: ../../library/asyncio-task.rst:1353
 msgid "Only one stack frame is returned for a suspended coroutine."
 msgstr "Для приостановленной сопрограммы возвращается только один кадр стека."
 
-#: ../../library/asyncio-task.rst:1345
+#: ../../library/asyncio-task.rst:1355
 msgid ""
 "The optional *limit* argument sets the maximum number of frames to return; "
 "by default all available frames are returned. The ordering of the returned "
@@ -2426,11 +2400,11 @@ msgstr ""
 "возвращаются самые старые кадры обратной трассировки. (Это соответствует "
 "поведению модуля трассировки.)"
 
-#: ../../library/asyncio-task.rst:1354
+#: ../../library/asyncio-task.rst:1364
 msgid "Print the stack or traceback for this Task."
 msgstr "Распечатайте стек или обратную трассировку для этой задачи."
 
-#: ../../library/asyncio-task.rst:1356
+#: ../../library/asyncio-task.rst:1366
 msgid ""
 "This produces output similar to that of the traceback module for the frames "
 "retrieved by :meth:`get_stack`."
@@ -2438,11 +2412,11 @@ msgstr ""
 "Это создает выходные данные, аналогичные выводам модуля трассировки для "
 "кадров, полученных с помощью :meth:`get_stack`."
 
-#: ../../library/asyncio-task.rst:1359
+#: ../../library/asyncio-task.rst:1369
 msgid "The *limit* argument is passed to :meth:`get_stack` directly."
 msgstr "Аргумент *limit* передается непосредственно в :meth:`get_stack`."
 
-#: ../../library/asyncio-task.rst:1361
+#: ../../library/asyncio-task.rst:1371
 msgid ""
 "The *file* argument is an I/O stream to which the output is written; by "
 "default output is written to :data:`sys.stdout`."
@@ -2451,11 +2425,11 @@ msgstr ""
 "записываются выходные данные; по умолчанию вывод записывается "
 "в :data:`sys.stdout`."
 
-#: ../../library/asyncio-task.rst:1366
+#: ../../library/asyncio-task.rst:1376
 msgid "Return the coroutine object wrapped by the :class:`Task`."
 msgstr "Верните объект сопрограммы, завернутый в :class:`Task`."
 
-#: ../../library/asyncio-task.rst:1370
+#: ../../library/asyncio-task.rst:1380
 msgid ""
 "This will return ``None`` for Tasks which have already completed eagerly. "
 "See the :ref:`Eager Task Factory <eager-task-factory>`."
@@ -2463,22 +2437,22 @@ msgstr ""
 "Это вернет None для задач, которые уже успешно завершены. См. :ref:`Eager "
 "Task Factory <eager-task-factory>`."
 
-#: ../../library/asyncio-task.rst:1377
+#: ../../library/asyncio-task.rst:1387
 msgid "Newly added eager task execution means result may be ``None``."
 msgstr ""
 "Недавно добавленное активное выполнение задачи означает, что результат может "
 "быть «Нет»."
 
-#: ../../library/asyncio-task.rst:1381
+#: ../../library/asyncio-task.rst:1391
 msgid ""
 "Return the :class:`contextvars.Context` object associated with the task."
 msgstr "Верните объект :class:`contextvars.Context`, связанный с задачей."
 
-#: ../../library/asyncio-task.rst:1388
+#: ../../library/asyncio-task.rst:1398
 msgid "Return the name of the Task."
 msgstr "Верните имя задачи."
 
-#: ../../library/asyncio-task.rst:1390
+#: ../../library/asyncio-task.rst:1400
 msgid ""
 "If no name has been explicitly assigned to the Task, the default asyncio "
 "Task implementation generates a default name during instantiation."
@@ -2486,18 +2460,18 @@ msgstr ""
 "Если задаче явно не присвоено имя, реализация задачи asyncio по умолчанию "
 "генерирует имя по умолчанию во время создания экземпляра."
 
-#: ../../library/asyncio-task.rst:1398
+#: ../../library/asyncio-task.rst:1408
 msgid "Set the name of the Task."
 msgstr "Задайте имя задачи."
 
-#: ../../library/asyncio-task.rst:1400
+#: ../../library/asyncio-task.rst:1410
 msgid ""
 "The *value* argument can be any object, which is then converted to a string."
 msgstr ""
 "Аргументом *value* может быть любой объект, который затем преобразуется в "
 "строку."
 
-#: ../../library/asyncio-task.rst:1403
+#: ../../library/asyncio-task.rst:1413
 msgid ""
 "In the default Task implementation, the name will be visible in "
 "the :func:`repr` output of a task object."
@@ -2505,23 +2479,23 @@ msgstr ""
 "В реализации задачи по умолчанию имя будет видно в выводе :func:`repr` "
 "объекта задачи."
 
-#: ../../library/asyncio-task.rst:1410
+#: ../../library/asyncio-task.rst:1420
 msgid "Request the Task to be cancelled."
 msgstr "Запросить отмену задачи."
 
-#: ../../library/asyncio-task.rst:1412
+#: ../../library/asyncio-task.rst:1422
 msgid ""
 "If the Task is already *done* or *cancelled*, return ``False``, otherwise, "
 "return ``True``."
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1415
+#: ../../library/asyncio-task.rst:1425
 msgid ""
 "The method arranges for a :exc:`CancelledError` exception to be thrown into "
 "the wrapped coroutine on the next cycle of the event loop."
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1418
+#: ../../library/asyncio-task.rst:1428
 msgid ""
 "The coroutine then has a chance to clean up or even deny the request by "
 "suppressing the exception with a :keyword:`try` ... ... ``except "
@@ -2541,22 +2515,22 @@ msgstr ""
 "отмену, в дополнение к перехвату исключения ей необходимо "
 "вызвать :meth:`Task.uncancel`."
 
-#: ../../library/asyncio-task.rst:1428
+#: ../../library/asyncio-task.rst:1438
 msgid ""
 "If the Task being cancelled is currently awaiting on a future-like object, "
 "that awaited object will also be cancelled. This cancellation propagates "
 "down the entire chain of awaited objects."
 msgstr ""
 
-#: ../../library/asyncio-task.rst:1432
+#: ../../library/asyncio-task.rst:1442
 msgid "Added the *msg* parameter."
 msgstr "Добавлен параметр *msg*."
 
-#: ../../library/asyncio-task.rst:1435
+#: ../../library/asyncio-task.rst:1445
 msgid "The ``msg`` parameter is propagated from cancelled task to its awaiter."
 msgstr "Параметр ``msg`` передается от отмененной задачи к ее ожидающему."
 
-#: ../../library/asyncio-task.rst:1440
+#: ../../library/asyncio-task.rst:1450
 msgid ""
 "The following example illustrates how coroutines can intercept the "
 "cancellation request::"
@@ -2564,7 +2538,7 @@ msgstr ""
 "Следующий пример иллюстрирует, как сопрограммы могут перехватить запрос на "
 "отмену:"
 
-#: ../../library/asyncio-task.rst:1443
+#: ../../library/asyncio-task.rst:1453
 msgid ""
 "async def cancel_me():\n"
 "    print('cancel_me(): before sleep')\n"
@@ -2634,11 +2608,11 @@ msgstr ""
 "#     cancel_me(): after sleep\n"
 "#     main(): cancel_me is cancelled now"
 
-#: ../../library/asyncio-task.rst:1479
+#: ../../library/asyncio-task.rst:1489
 msgid "Return ``True`` if the Task is *cancelled*."
 msgstr "Верните ``True``, если Задача *отменена*."
 
-#: ../../library/asyncio-task.rst:1481
+#: ../../library/asyncio-task.rst:1491
 msgid ""
 "The Task is *cancelled* when the cancellation was requested "
 "with :meth:`cancel` and the wrapped coroutine propagated "
@@ -2647,15 +2621,15 @@ msgstr ""
 "Задача *отменяется*, когда отмена была запрошена с помощью :meth:`cancel` и "
 "обернутая сопрограмма распространила в нее исключение :exc:`CancelledError`."
 
-#: ../../library/asyncio-task.rst:1487
+#: ../../library/asyncio-task.rst:1497
 msgid "Decrement the count of cancellation requests to this Task."
 msgstr "Уменьшите количество запросов на отмену этой задачи."
 
-#: ../../library/asyncio-task.rst:1489
+#: ../../library/asyncio-task.rst:1499
 msgid "Returns the remaining number of cancellation requests."
 msgstr "Возвращает оставшееся количество запросов на отмену."
 
-#: ../../library/asyncio-task.rst:1491
+#: ../../library/asyncio-task.rst:1501
 msgid ""
 "Note that once execution of a cancelled task completed, further calls "
 "to :meth:`uncancel` are ineffective."
@@ -2663,7 +2637,7 @@ msgstr ""
 "Обратите внимание, что после завершения выполнения отмененной задачи "
 "дальнейшие вызовы :meth:`uncancel` становятся неэффективными."
 
-#: ../../library/asyncio-task.rst:1496
+#: ../../library/asyncio-task.rst:1506
 msgid ""
 "This method is used by asyncio's internals and isn't expected to be used by "
 "end-user code.  In particular, if a Task gets successfully uncancelled, this "
@@ -2678,7 +2652,7 @@ msgstr ""
 "и :func:`asyncio.timeout`, продолжать работу, изолируя отмену "
 "соответствующего структурированного блока. Например::"
 
-#: ../../library/asyncio-task.rst:1503
+#: ../../library/asyncio-task.rst:1513
 msgid ""
 "async def make_request_with_timeout():\n"
 "    try:\n"
@@ -2702,7 +2676,7 @@ msgstr ""
 "    # Outer code not affected by the timeout:\n"
 "    await unrelated_code()"
 
-#: ../../library/asyncio-task.rst:1514
+#: ../../library/asyncio-task.rst:1524
 msgid ""
 "While the block with ``make_request()`` and ``make_another_request()`` might "
 "get cancelled due to the timeout, ``unrelated_code()`` should continue "
@@ -2715,7 +2689,7 @@ msgstr ""
 "случае таймаута. Это реализуется с помощью :meth:`uncancel`. Контекстные "
 "менеджеры :class:`TaskGroup` используют :func:`uncancel` аналогичным образом."
 
-#: ../../library/asyncio-task.rst:1520
+#: ../../library/asyncio-task.rst:1530
 msgid ""
 "If end-user code is, for some reason, suppressing cancellation by "
 "catching :exc:`CancelledError`, it needs to call this method to remove the "
@@ -2725,7 +2699,7 @@ msgstr ""
 "перехватывая :exc:`CancelledError`, ему необходимо вызвать этот метод, чтобы "
 "удалить состояние отмены."
 
-#: ../../library/asyncio-task.rst:1524
+#: ../../library/asyncio-task.rst:1534
 msgid ""
 "When this method decrements the cancellation count to zero, the method "
 "checks if a previous :meth:`cancel` call had arranged "
@@ -2738,11 +2712,11 @@ msgstr ""
 "в задачу. Если он еще не был выбран, эта договоренность будет отменена "
 "(путем сброса внутреннего флага ``_must_cancel``)."
 
-#: ../../library/asyncio-task.rst:1530
+#: ../../library/asyncio-task.rst:1540
 msgid "Changed to rescind pending cancellation requests upon reaching zero."
 msgstr "Изменено: отменять ожидающие запросы на отмену при достижении нуля."
 
-#: ../../library/asyncio-task.rst:1535
+#: ../../library/asyncio-task.rst:1545
 msgid ""
 "Return the number of pending cancellation requests to this Task, i.e., the "
 "number of calls to :meth:`cancel` less the number of :meth:`uncancel` calls."
@@ -2751,7 +2725,7 @@ msgstr ""
 "количество вызовов :meth:`cancel` за вычетом количества "
 "вызовов :meth:`uncancel`."
 
-#: ../../library/asyncio-task.rst:1539
+#: ../../library/asyncio-task.rst:1549
 msgid ""
 "Note that if this number is greater than zero but the Task is still "
 "executing, :meth:`cancelled` will still return ``False``. This is because "
@@ -2765,7 +2739,7 @@ msgstr ""
 "привести к тому, что задача вообще не будет отменена, если запросы на отмену "
 "упадут до нуля."
 
-#: ../../library/asyncio-task.rst:1545
+#: ../../library/asyncio-task.rst:1555
 msgid ""
 "This method is used by asyncio's internals and isn't expected to be used by "
 "end-user code.  See :meth:`uncancel` for more details."
