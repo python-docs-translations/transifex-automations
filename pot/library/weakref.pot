@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-27 20:01+0000\n"
+"POT-Creation-Date: 2026-12-12 07:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -669,26 +669,28 @@ msgstr ""
 #: ../../library/weakref.rst:559
 msgid ""
 "Starting with Python 3.4, :meth:`~object.__del__` methods no longer prevent "
-"reference cycles from being garbage collected, and module globals are no "
-"longer forced to :const:`None` during :term:`interpreter shutdown`. So this "
-"code should work without any issues on CPython."
+"reference cycles from being garbage collected, and most modules are garbage "
+"collected during :term:`interpreter shutdown` instead of having their "
+"globals forced to :const:`None`. But globals of modules that are still alive "
+"late in the shutdown can still be replaced by :const:`None`, so a :meth:`!"
+"__del__` method called at that time may fail."
 msgstr ""
 
-#: ../../library/weakref.rst:564
+#: ../../library/weakref.rst:567
 msgid ""
-"However, handling of :meth:`~object.__del__` methods is notoriously "
+"Moreover, handling of :meth:`~object.__del__` methods is notoriously "
 "implementation specific, since it depends on internal details of the "
 "interpreter's garbage collector implementation."
 msgstr ""
 
-#: ../../library/weakref.rst:568
+#: ../../library/weakref.rst:571
 msgid ""
 "A more robust alternative can be to define a finalizer which only references "
 "the specific functions and objects that it needs, rather than having access "
 "to the full state of the object::"
 msgstr ""
 
-#: ../../library/weakref.rst:572
+#: ../../library/weakref.rst:575
 msgid ""
 "class TempDir:\n"
 "    def __init__(self):\n"
@@ -703,21 +705,21 @@ msgid ""
 "        return not self._finalizer.alive"
 msgstr ""
 
-#: ../../library/weakref.rst:584
+#: ../../library/weakref.rst:587
 msgid ""
 "Defined like this, our finalizer only receives a reference to the details it "
 "needs to clean up the directory appropriately. If the object never gets "
 "garbage collected the finalizer will still be called at exit."
 msgstr ""
 
-#: ../../library/weakref.rst:588
+#: ../../library/weakref.rst:591
 msgid ""
 "The other advantage of weakref based finalizers is that they can be used to "
 "register finalizers for classes where the definition is controlled by a "
 "third party, such as running code when a module is unloaded::"
 msgstr ""
 
-#: ../../library/weakref.rst:592
+#: ../../library/weakref.rst:595
 msgid ""
 "import weakref, sys\n"
 "def unloading_module():\n"
@@ -725,7 +727,7 @@ msgid ""
 "weakref.finalize(sys.modules[__name__], unloading_module)"
 msgstr ""
 
-#: ../../library/weakref.rst:600
+#: ../../library/weakref.rst:603
 msgid ""
 "If you create a finalizer object in a daemonic thread just as the program "
 "exits then there is the possibility that the finalizer does not get called "

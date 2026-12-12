@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 18:52+0000\n"
+"POT-Creation-Date: 2026-12-12 07:45+0000\n"
 "PO-Revision-Date: 2026-05-08 17:18+0000\n"
 "Last-Translator: Inada Naoki <songofacandy@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/python-doc/teams/5390/"
@@ -975,21 +975,21 @@ msgstr ""
 #: ../../library/weakref.rst:559
 msgid ""
 "Starting with Python 3.4, :meth:`~object.__del__` methods no longer prevent "
-"reference cycles from being garbage collected, and module globals are no "
-"longer forced to :const:`None` during :term:`interpreter shutdown`. So this "
-"code should work without any issues on CPython."
+"reference cycles from being garbage collected, and most modules are garbage "
+"collected during :term:`interpreter shutdown` instead of having their "
+"globals forced to :const:`None`. But globals of modules that are still alive "
+"late in the shutdown can still be replaced by :const:`None`, so a :meth:`!"
+"__del__` method called at that time may fail."
 msgstr ""
 
-#: ../../library/weakref.rst:564
+#: ../../library/weakref.rst:567
 msgid ""
-"However, handling of :meth:`~object.__del__` methods is notoriously "
+"Moreover, handling of :meth:`~object.__del__` methods is notoriously "
 "implementation specific, since it depends on internal details of the "
 "interpreter's garbage collector implementation."
 msgstr ""
-"ただし、:meth:`~object.__del__` メソッドの扱いは、インタープリタのガベージコ"
-"レクタの内部実装に依存するため、実装ごとの差が大きいことが知られています。"
 
-#: ../../library/weakref.rst:568
+#: ../../library/weakref.rst:571
 msgid ""
 "A more robust alternative can be to define a finalizer which only references "
 "the specific functions and objects that it needs, rather than having access "
@@ -998,7 +998,7 @@ msgstr ""
 "より堅牢な方法として、オブジェクトの状態全体にアクセスする代わりに、\n"
 "必要な特定の関数やオブジェクトだけを参照するファイナライザを定義できます。 ::"
 
-#: ../../library/weakref.rst:572
+#: ../../library/weakref.rst:575
 msgid ""
 "class TempDir:\n"
 "    def __init__(self):\n"
@@ -1024,7 +1024,7 @@ msgstr ""
 "    def removed(self):\n"
 "        return not self._finalizer.alive"
 
-#: ../../library/weakref.rst:584
+#: ../../library/weakref.rst:587
 msgid ""
 "Defined like this, our finalizer only receives a reference to the details it "
 "needs to clean up the directory appropriately. If the object never gets "
@@ -1035,7 +1035,7 @@ msgstr ""
 "オブジェクトがガベージコレクションで回収されない場合でも、終了時にファイナラ"
 "イザが呼び出されます。"
 
-#: ../../library/weakref.rst:588
+#: ../../library/weakref.rst:591
 msgid ""
 "The other advantage of weakref based finalizers is that they can be used to "
 "register finalizers for classes where the definition is controlled by a "
@@ -1045,7 +1045,7 @@ msgstr ""
 "にもファイナライザを登録できることです。\n"
 "例えば、モジュールがアンロードされたときにコードを実行できます。 ::"
 
-#: ../../library/weakref.rst:592
+#: ../../library/weakref.rst:595
 msgid ""
 "import weakref, sys\n"
 "def unloading_module():\n"
@@ -1057,7 +1057,7 @@ msgstr ""
 "    # 関数本体からモジュールのグローバル変数への暗黙の参照\n"
 "weakref.finalize(sys.modules[__name__], unloading_module)"
 
-#: ../../library/weakref.rst:600
+#: ../../library/weakref.rst:603
 msgid ""
 "If you create a finalizer object in a daemonic thread just as the program "
 "exits then there is the possibility that the finalizer does not get called "
