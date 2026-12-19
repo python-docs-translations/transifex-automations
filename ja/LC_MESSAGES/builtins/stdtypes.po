@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:33+0000\n"
+"POT-Creation-Date: 2026-12-19 18:47+0000\n"
 "PO-Revision-Date: 2026-09-13 18:06+0000\n"
 "Last-Translator: Inada Naoki <songofacandy@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/python-doc/teams/5390/"
@@ -11357,32 +11357,20 @@ msgstr "整数と文字列の変換での長さ制限"
 
 #: ../../builtins/stdtypes.rst:6513
 msgid ""
-"CPython has a global limit for converting between :class:`int` "
+"Python has a global limit for converting between :class:`int` "
 "and :class:`str` to mitigate denial of service attacks. This limit *only* "
 "applies to decimal or other non-power-of-two number bases. Hexadecimal, "
-"octal, and binary conversions are unlimited. The limit can be configured."
+"octal, and binary conversions are unlimited. The limit :ref:`can be "
+"configured <configuring-the-intlen-limit>`."
 msgstr ""
-"CPythonはDoS(サービス妨害攻撃)を軽減するために :class:`int` と :class:`str` "
-"の間の変換に全体的な制限を設けました。この制限は10進数や2のべき乗以外の基数"
-"に *のみ* 適用されます。16進数、8進数と2進数は制限がありません。上限値は設定"
-"できます。"
 
-#: ../../builtins/stdtypes.rst:6518
+#: ../../builtins/stdtypes.rst:6520
 msgid ""
 "The :class:`int` type in CPython is an arbitrary length number stored in "
-"binary form (commonly known as a \"bignum\"). There exists no algorithm that "
-"can convert a string to a binary integer or a binary integer to a string in "
-"linear time, *unless* the base is a power of 2. Even the best known "
-"algorithms for base 10 have sub-quadratic complexity. Converting a large "
-"value such as ``int('1' * 500_000)`` can take over a second on a fast CPU."
+"binary form (commonly known as a \"bignum\").  CPython's algorithms can't "
+"convert a string to a binary integer or a binary integer to a string in "
+"quasilinear time, *unless* the base is a power of 2."
 msgstr ""
-"CPython の :class:`int` 型は、任意の長さの数をバイナリ形式で保存したものです "
-"(一般に \"bignum\" または多倍長整数として知られています)。基数が2のべき乗でな"
-"い限り、線形の時間で文字列をバイナリ整数に、あるいはバイナリ整数を文字列に変"
-"換できるアルゴリズムは存在しません。10進数に対するアルゴリズムでは、最もよく"
-"知られているものでさえ、2次に近い (sub-quadratic) 複雑さになります。高速な "
-"CPU でも、 ``int('1' * 500_000)`` のような大きな数の変換は1秒以上かかる可能性"
-"があります。"
 
 #: ../../builtins/stdtypes.rst:6525
 msgid ""
@@ -11416,7 +11404,8 @@ msgstr "演算の結果が制限を超えると、:exc:`ValueError` が送出さ
 #: ../../builtins/stdtypes.rst:6536
 msgid ""
 ">>> import sys\n"
-">>> sys.set_int_max_str_digits(4300)  # Illustrative, this is the default.\n"
+">>> sys.set_int_max_str_digits(4300)  # Illustrative, the default for "
+"CPython.\n"
 ">>> _ = int('2' * 5432)\n"
 "Traceback (most recent call last):\n"
 "...\n"
@@ -11436,28 +11425,8 @@ msgid ""
 "7144\n"
 ">>> assert int(hex(i_squared), base=16) == i*i  # Hexadecimal is unlimited."
 msgstr ""
-">>> import sys\n"
-">>> sys.set_int_max_str_digits(4300)  # 例示用。これはデフォルト値。\n"
-">>> _ = int('2' * 5432)\n"
-"Traceback (most recent call last):\n"
-"...\n"
-"ValueError: Exceeds the limit (4300 digits) for integer string conversion: "
-"value has 5432 digits; use sys.set_int_max_str_digits() to increase the "
-"limit\n"
-">>> i = int('2' * 4300)\n"
-">>> len(str(i))\n"
-"4300\n"
-">>> i_squared = i*i\n"
-">>> len(str(i_squared))\n"
-"Traceback (most recent call last):\n"
-"...\n"
-"ValueError: Exceeds the limit (4300 digits) for integer string conversion; "
-"use sys.set_int_max_str_digits() to increase the limit\n"
-">>> len(hex(i_squared))\n"
-"7144\n"
-">>> assert int(hex(i_squared), base=16) == i*i  # 16進数は制限されない。"
 
-#: ../../builtins/stdtypes.rst:6556
+#: ../../builtins/stdtypes.rst:6558
 msgid ""
 "The default limit is 4300 digits as provided "
 "in :data:`sys.int_info.default_max_str_digits <sys.int_info>`. The lowest "
@@ -11469,33 +11438,11 @@ msgstr ""
 "で、 :data:`sys.int_info.str_digits_check_threshold <sys.int_info>` で定義さ"
 "れています。"
 
-#: ../../builtins/stdtypes.rst:6561
-msgid "Verification:"
-msgstr "確認:"
-
-#: ../../builtins/stdtypes.rst:6563
-msgid ""
-">>> import sys\n"
-">>> assert sys.int_info.default_max_str_digits == 4300, sys.int_info\n"
-">>> assert sys.int_info.str_digits_check_threshold == 640, sys.int_info\n"
-">>> msg = int('578966293710682886880994035146873798396722250538762761564'\n"
-"...           '9252925514383915483333812743580549779436104706260696366600'\n"
-"...           '571186405732').to_bytes(53, 'big')\n"
-"..."
-msgstr ""
-">>> import sys\n"
-">>> assert sys.int_info.default_max_str_digits == 4300, sys.int_info\n"
-">>> assert sys.int_info.str_digits_check_threshold == 640, sys.int_info\n"
-">>> msg = int('578966293710682886880994035146873798396722250538762761564'\n"
-"...           '9252925514383915483333812743580549779436104706260696366600'\n"
-"...           '571186405732').to_bytes(53, 'big')\n"
-"..."
-
-#: ../../builtins/stdtypes.rst:6576
+#: ../../builtins/stdtypes.rst:6566
 msgid "Affected APIs"
 msgstr "影響のあるAPI"
 
-#: ../../builtins/stdtypes.rst:6578
+#: ../../builtins/stdtypes.rst:6568
 msgid ""
 "The limitation only applies to potentially slow conversions "
 "between :class:`int` and :class:`str` or :class:`bytes`:"
@@ -11503,23 +11450,23 @@ msgstr ""
 "制限は :class:`int` と :class:`str` または :class:`bytes` の間での変換で時間"
 "がかかる可能性があると適用されます:"
 
-#: ../../builtins/stdtypes.rst:6581
+#: ../../builtins/stdtypes.rst:6571
 msgid "``int(string)`` with default base 10."
 msgstr "``int(string)`` でデフォルトの基数10。"
 
-#: ../../builtins/stdtypes.rst:6582
+#: ../../builtins/stdtypes.rst:6572
 msgid "``int(string, base)`` for all bases that are not a power of 2."
 msgstr "``int(string, base)`` で2のべき乗以外のすべての基数。"
 
-#: ../../builtins/stdtypes.rst:6583
+#: ../../builtins/stdtypes.rst:6573
 msgid "``str(integer)``."
 msgstr "``str(integer)``"
 
-#: ../../builtins/stdtypes.rst:6584
+#: ../../builtins/stdtypes.rst:6574
 msgid "``repr(integer)``."
 msgstr "``repr(integer)``"
 
-#: ../../builtins/stdtypes.rst:6585
+#: ../../builtins/stdtypes.rst:6575
 msgid ""
 "any other string conversion to base 10, for example ``f\"{integer}\"``, "
 "``\"{}\".format(integer)``, or ``b\"%d\" % integer``."
@@ -11527,39 +11474,45 @@ msgstr ""
 "他の10進数での文字列変換。たとえば ``f\"{integer}\"``、``\"{}"
 "\".format(integer)`` や ``b\"%d\" % integer``。 "
 
-#: ../../builtins/stdtypes.rst:6588
+#: ../../builtins/stdtypes.rst:6577
+msgid ""
+":func:`exec`, :func:`eval` and :func:`compile`, where it limits the length "
+"of decimal integer literals."
+msgstr ""
+
+#: ../../builtins/stdtypes.rst:6580
 msgid "The limitations do not apply to functions with a linear algorithm:"
 msgstr "制限は、線形アルゴリズムの関数では適用されません。"
 
-#: ../../builtins/stdtypes.rst:6590
+#: ../../builtins/stdtypes.rst:6582
 msgid "``int(string, base)`` with base 2, 4, 8, 16, or 32."
 msgstr "``int(string, base)`` で基数が2、4、8、16または32。"
 
-#: ../../builtins/stdtypes.rst:6591
+#: ../../builtins/stdtypes.rst:6583
 msgid ":func:`int.from_bytes` and :func:`int.to_bytes`."
 msgstr ":func:`int.from_bytes` と :func:`int.to_bytes` 。"
 
-#: ../../builtins/stdtypes.rst:6592
+#: ../../builtins/stdtypes.rst:6584
 msgid ":func:`hex`, :func:`oct`, :func:`bin`."
 msgstr ":func:`hex`, :func:`oct`, :func:`bin`."
 
-#: ../../builtins/stdtypes.rst:6593
+#: ../../builtins/stdtypes.rst:6585
 msgid ":ref:`formatspec` for hex, octal, and binary numbers."
 msgstr ":ref:`formatspec` での16進数、8進数、2進数での表現。"
 
-#: ../../builtins/stdtypes.rst:6594
+#: ../../builtins/stdtypes.rst:6586
 msgid ":class:`str` to :class:`float`."
 msgstr ":class:`str` から :class:`float`。"
 
-#: ../../builtins/stdtypes.rst:6595
+#: ../../builtins/stdtypes.rst:6587
 msgid ":class:`str` to :class:`decimal.Decimal`."
 msgstr ":class:`str` から :class:`decimal.Decimal`。"
 
-#: ../../builtins/stdtypes.rst:6598
+#: ../../builtins/stdtypes.rst:6592
 msgid "Configuring the limit"
 msgstr "上限値を設定する"
 
-#: ../../builtins/stdtypes.rst:6600
+#: ../../builtins/stdtypes.rst:6594
 msgid ""
 "Before Python starts up you can use an environment variable or an "
 "interpreter command line flag to configure the limit:"
@@ -11567,7 +11520,7 @@ msgstr ""
 "Pythonを起動する前に環境変数またはインタープリタのコマンドラインのフラグで上"
 "限値を設定できます。"
 
-#: ../../builtins/stdtypes.rst:6603
+#: ../../builtins/stdtypes.rst:6597
 msgid ""
 ":envvar:`PYTHONINTMAXSTRDIGITS`, e.g. ``PYTHONINTMAXSTRDIGITS=640 python3`` "
 "to set the limit to 640 or ``PYTHONINTMAXSTRDIGITS=0 python3`` to disable "
@@ -11577,7 +11530,7 @@ msgstr ""
 "python3`` は上限値を640に設定し、``PYTHONINTMAXSTRDIGITS=0 python3`` は制限を"
 "無効化します。"
 
-#: ../../builtins/stdtypes.rst:6606
+#: ../../builtins/stdtypes.rst:6600
 msgid ""
 ":option:`-X int_max_str_digits <-X>`, e.g. ``python3 -X "
 "int_max_str_digits=640``"
@@ -11585,7 +11538,7 @@ msgstr ""
 ":option:`-X int_max_str_digits <-X>`、たとえば ``python3 -X "
 "int_max_str_digits=640``"
 
-#: ../../builtins/stdtypes.rst:6608
+#: ../../builtins/stdtypes.rst:6602
 msgid ""
 ":data:`sys.flags.int_max_str_digits` contains the value "
 "of :envvar:`PYTHONINTMAXSTRDIGITS` or :option:`-X int_max_str_digits <-X>`. "
@@ -11600,7 +11553,7 @@ msgstr ""
 "*-1* という値はどちらも未設定であることを表し、その場合"
 "は :data:`sys.int_info.default_max_str_digits` の値が初期化時に使用されます。"
 
-#: ../../builtins/stdtypes.rst:6614
+#: ../../builtins/stdtypes.rst:6608
 msgid ""
 "From code, you can inspect the current limit and set a new one using "
 "these :mod:`sys` APIs:"
@@ -11608,7 +11561,7 @@ msgstr ""
 "コードでは、以下の :mod:`sys` APIを使用して現在の上限値を調べ、新しい値を設定"
 "できます。"
 
-#: ../../builtins/stdtypes.rst:6617
+#: ../../builtins/stdtypes.rst:6611
 msgid ""
 ":func:`sys.get_int_max_str_digits` and :func:`sys.set_int_max_str_digits` "
 "are a getter and setter for the interpreter-wide limit. Subinterpreters have "
@@ -11618,14 +11571,14 @@ msgstr ""
 "ンタープリタ全体での上限値を取得、設定できます。サブインタープリタはそれぞれ"
 "の上限値を持ちます。"
 
-#: ../../builtins/stdtypes.rst:6621
+#: ../../builtins/stdtypes.rst:6615
 msgid ""
 "Information about the default and minimum can be found "
 "in :data:`sys.int_info`:"
 msgstr ""
 "デフォルト値と最小値に関する情報は :data:`sys.int_info` で参照できます:"
 
-#: ../../builtins/stdtypes.rst:6623
+#: ../../builtins/stdtypes.rst:6617
 msgid ""
 ":data:`sys.int_info.default_max_str_digits <sys.int_info>` is the compiled-"
 "in default limit."
@@ -11633,7 +11586,7 @@ msgstr ""
 ":data:`sys.int_info.default_max_str_digits <sys.int_info>` はコンパイル時のデ"
 "フォルト上限値です。"
 
-#: ../../builtins/stdtypes.rst:6625
+#: ../../builtins/stdtypes.rst:6619
 msgid ""
 ":data:`sys.int_info.str_digits_check_threshold <sys.int_info>` is the lowest "
 "accepted value for the limit (other than 0 which disables it)."
@@ -11641,7 +11594,7 @@ msgstr ""
 ":data:`sys.int_info.str_digits_check_threshold <sys.int_info>` は上限値として"
 "指定できる最低の値です(0の場合は無効になります)。"
 
-#: ../../builtins/stdtypes.rst:6632
+#: ../../builtins/stdtypes.rst:6626
 msgid ""
 "Setting a low limit *can* lead to problems. While rare, code exists that "
 "contains integer constants in decimal in their source that exceed the "
@@ -11661,7 +11614,7 @@ msgstr ""
 "回避策は、その定数を、 ``0x`` を使って値の制限を持たない16進数の値に変換する"
 "ことです。"
 
-#: ../../builtins/stdtypes.rst:6641
+#: ../../builtins/stdtypes.rst:6635
 msgid ""
 "Test your application thoroughly if you use a low limit. Ensure your tests "
 "run with the limit set early via the environment or flag so that it applies "
@@ -11673,11 +11626,11 @@ msgstr ""
 "``.py`` ファイルを事前にコンパイルして ``.pyc`` ファイルを作成する際にも適用"
 "されるようにした状態で、確実にテストが実行されるようにしてください。"
 
-#: ../../builtins/stdtypes.rst:6647
+#: ../../builtins/stdtypes.rst:6641
 msgid "Recommended configuration"
 msgstr "推奨設定"
 
-#: ../../builtins/stdtypes.rst:6649
+#: ../../builtins/stdtypes.rst:6643
 msgid ""
 "The default :data:`sys.int_info.default_max_str_digits` is expected to be "
 "reasonable for most applications. If your application requires a different "
@@ -11691,11 +11644,11 @@ msgstr ""
 "理由は、これらの API が 3.12 以前のセキュリテイパッチリリースで追加されたため"
 "です。"
 
-#: ../../builtins/stdtypes.rst:6654
+#: ../../builtins/stdtypes.rst:6648
 msgid "Example::"
 msgstr "以下はプログラム例です::"
 
-#: ../../builtins/stdtypes.rst:6656
+#: ../../builtins/stdtypes.rst:6650
 msgid ""
 ">>> import sys\n"
 ">>> if hasattr(sys, \"set_int_max_str_digits\"):\n"
@@ -11717,15 +11670,15 @@ msgstr ""
 "...     elif current_limit < lower_bound:\n"
 "...         sys.set_int_max_str_digits(lower_bound)"
 
-#: ../../builtins/stdtypes.rst:6666
+#: ../../builtins/stdtypes.rst:6660
 msgid "If you need to disable it entirely, set it to ``0``."
 msgstr "完全に無効にするには、``0`` に設定します。"
 
-#: ../../builtins/stdtypes.rst:6670
+#: ../../builtins/stdtypes.rst:6664
 msgid "Footnotes"
 msgstr "脚注"
 
-#: ../../builtins/stdtypes.rst:6671
+#: ../../builtins/stdtypes.rst:6665
 msgid ""
 "Additional information on these special methods may be found in the Python "
 "Reference Manual (:ref:`customization`)."
@@ -11733,7 +11686,7 @@ msgstr ""
 "これらの特殊なメソッドのさらなる情報については、 Python リファレンスマニュア"
 "ル (:ref:`customization`) を参照してください。"
 
-#: ../../builtins/stdtypes.rst:6674
+#: ../../builtins/stdtypes.rst:6668
 msgid ""
 "As a consequence, the list ``[1, 2]`` is considered equal to ``[1.0, 2.0]``, "
 "and similarly for tuples."
@@ -11741,13 +11694,13 @@ msgstr ""
 "この結果として、リスト ``[1, 2]`` は ``[1.0, 2.0]`` と等しいと見なされます。"
 "タプルの場合も同様です。"
 
-#: ../../builtins/stdtypes.rst:6677
+#: ../../builtins/stdtypes.rst:6671
 msgid "They must have since the parser can't tell the type of the operands."
 msgstr ""
 "パーザが演算対象の型を識別できるようにするために、このような優先順位でなけれ"
 "ばならないのです。"
 
-#: ../../builtins/stdtypes.rst:6679
+#: ../../builtins/stdtypes.rst:6673
 msgid ""
 "Cased characters are those with general category property being one of "
 "\"Lu\" (Letter, uppercase), \"Ll\" (Letter, lowercase), or \"Lt\" (Letter, "
@@ -11757,7 +11710,7 @@ msgstr ""
 "uppercase (大文字))、 \"Ll\" (Letter, lowercase (小文字))、 \"Lt\" (Letter、"
 "titlecase (先頭が大文字)) のいずれかであるものです。"
 
-#: ../../builtins/stdtypes.rst:6682
+#: ../../builtins/stdtypes.rst:6676
 msgid ""
 "To format only a tuple you should therefore provide a singleton tuple whose "
 "only element is the tuple to be formatted."
