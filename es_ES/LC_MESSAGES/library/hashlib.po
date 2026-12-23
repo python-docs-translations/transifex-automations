@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 22:45+0000\n"
+"POT-Creation-Date: 2026-12-23 20:36+0000\n"
 "PO-Revision-Date: 2026-05-08 17:17+0000\n"
 "Last-Translator: eulalio barbero espinosa <eulalio@disroot.org>, 2026\n"
 "Language-Team: Spanish (Spain) (https://app.transifex.com/python-doc/teams/"
@@ -734,6 +734,11 @@ msgid ""
 ">>> h.hexdigest()\n"
 "'3d363ff7401e02026f4a4687d4863ced'"
 msgstr ""
+">>> from hashlib import blake2b\n"
+">>> h = blake2b(key=b'pseudorandom key', digest_size=16)\n"
+">>> h.update(b'message data')\n"
+">>> h.hexdigest()\n"
+"'3d363ff7401e02026f4a4687d4863ced'"
 
 #: ../../library/hashlib.rst:597
 msgid ""
@@ -784,6 +789,11 @@ msgid ""
 ">>> m.hexdigest()\n"
 "'e3c8102868d28b5ff85fc35dda07329970d1a01e273c37481326fe0c861c8142'"
 msgstr ""
+">>> import hmac, hashlib\n"
+">>> m = hmac.new(b'secret key', digestmod=hashlib.blake2s)\n"
+">>> m.update(b'message')\n"
+">>> m.hexdigest()\n"
+"'e3c8102868d28b5ff85fc35dda07329970d1a01e273c37481326fe0c861c8142'"
 
 #: ../../library/hashlib.rst:637
 msgid "Randomized hashing"
@@ -882,6 +892,17 @@ msgid ""
 ">>> h.hexdigest()\n"
 "'cf68fb5761b9c44e7878bfb2c4c9aea52264a80b75005e65619778de59f383a3'"
 msgstr ""
+">>> from hashlib import blake2b\n"
+">>> FILES_HASH_PERSON = b'MyApp Files Hash'\n"
+">>> BLOCK_HASH_PERSON = b'MyApp Block Hash'\n"
+">>> h = blake2b(digest_size=32, person=FILES_HASH_PERSON)\n"
+">>> h.update(b'the same content')\n"
+">>> h.hexdigest()\n"
+"'20d9cd024d4fb086aae819a1432dd2466de12947831b75c5a30cf2676095d3b4'\n"
+">>> h = blake2b(digest_size=32, person=BLOCK_HASH_PERSON)\n"
+">>> h.update(b'the same content')\n"
+">>> h.hexdigest()\n"
+"'cf68fb5761b9c44e7878bfb2c4c9aea52264a80b75005e65619778de59f383a3'"
 
 #: ../../library/hashlib.rst:724
 msgid ""
@@ -903,6 +924,9 @@ msgid ""
 " /  \\\n"
 "00  01"
 msgstr ""
+"  10\n"
+" /  \\\n"
+"00  01"
 
 #: ../../library/hashlib.rst:746
 msgid ""
@@ -938,6 +962,31 @@ msgid ""
 ">>> h10.hexdigest()\n"
 "'3ad2a9b37c6070e374c7a8c508fe20ca86b6ed54e286e93a0318e95e881db5aa'"
 msgstr ""
+">>> from hashlib import blake2b\n"
+">>>\n"
+">>> FANOUT = 2\n"
+">>> DEPTH = 2\n"
+">>> LEAF_SIZE = 4096\n"
+">>> INNER_SIZE = 64\n"
+">>>\n"
+">>> buf = bytearray(6000)\n"
+">>>\n"
+">>> # Left leaf\n"
+"... h00 = blake2b(buf[0:LEAF_SIZE], fanout=FANOUT, depth=DEPTH,\n"
+"...               leaf_size=LEAF_SIZE, inner_size=INNER_SIZE,\n"
+"...               node_offset=0, node_depth=0, last_node=False)\n"
+">>> # Right leaf\n"
+"... h01 = blake2b(buf[LEAF_SIZE:], fanout=FANOUT, depth=DEPTH,\n"
+"...               leaf_size=LEAF_SIZE, inner_size=INNER_SIZE,\n"
+"...               node_offset=1, node_depth=0, last_node=True)\n"
+">>> # Root node\n"
+"... h10 = blake2b(digest_size=32, fanout=FANOUT, depth=DEPTH,\n"
+"...               leaf_size=LEAF_SIZE, inner_size=INNER_SIZE,\n"
+"...               node_offset=0, node_depth=1, last_node=True)\n"
+">>> h10.update(h00.digest())\n"
+">>> h10.update(h01.digest())\n"
+">>> h10.hexdigest()\n"
+"'3ad2a9b37c6070e374c7a8c508fe20ca86b6ed54e286e93a0318e95e881db5aa'"
 
 #: ../../library/hashlib.rst:776
 msgid "Credits"
@@ -950,6 +999,10 @@ msgid ""
 "created by *Jean-Philippe Aumasson*, *Luca Henzen*, *Willi Meier*, and "
 "*Raphael C.-W. Phan*."
 msgstr ""
+"BLAKE2_ was designed by *Jean-Philippe Aumasson*, *Samuel Neves*, *Zooko "
+"Wilcox-O'Hearn*, and *Christian Winnerlein* based on SHA-3_ finalist BLAKE_ "
+"created by *Jean-Philippe Aumasson*, *Luca Henzen*, *Willi Meier*, and "
+"*Raphael C.-W. Phan*."
 
 #: ../../library/hashlib.rst:783
 msgid ""
@@ -963,6 +1016,9 @@ msgid ""
 "*Dmitry Chestnykh* based on C implementation written by *Samuel Neves*. The "
 "documentation was copied from pyblake2_ and written by *Dmitry Chestnykh*."
 msgstr ""
+"The stdlib implementation is based on pyblake2_ module. It was written by "
+"*Dmitry Chestnykh* based on C implementation written by *Samuel Neves*. The "
+"documentation was copied from pyblake2_ and written by *Dmitry Chestnykh*."
 
 #: ../../library/hashlib.rst:789
 msgid "The C code was partly rewritten for Python by *Christian Heimes*."
@@ -980,6 +1036,10 @@ msgid ""
 "and related and neighboring rights to this software to the public domain "
 "worldwide. This software is distributed without any warranty."
 msgstr ""
+"En la medida en que lo permita la ley, el autor o los autore(s) han cedido "
+"al dominio público mundial todos los derechos de autor y los derechos afines "
+"y conexos sobre este software. Este software se distribuye sin garantía "
+"alguna."
 
 #: ../../library/hashlib.rst:798
 msgid ""
@@ -997,7 +1057,7 @@ msgstr ""
 
 #: ../../library/hashlib.rst:806
 msgid "*Alexandr Sokolovskiy*"
-msgstr ""
+msgstr "*Alexandr Sokolovskiy*"
 
 #: ../../library/hashlib.rst:827
 msgid "Module :mod:`hmac`"
@@ -1025,7 +1085,7 @@ msgstr ""
 
 #: ../../library/hashlib.rst:836
 msgid "https://csrc.nist.gov/pubs/fips/202/final"
-msgstr ""
+msgstr "https://csrc.nist.gov/pubs/fips/202/final"
 
 #: ../../library/hashlib.rst:837
 msgid "The FIPS 202 publication on the SHA-3 Standard."
@@ -1033,7 +1093,7 @@ msgstr ""
 
 #: ../../library/hashlib.rst:839
 msgid "https://www.blake2.net/"
-msgstr ""
+msgstr "https://www.blake2.net/"
 
 #: ../../library/hashlib.rst:840
 msgid "Official BLAKE2 website."
@@ -1041,7 +1101,7 @@ msgstr ""
 
 #: ../../library/hashlib.rst:842
 msgid "https://en.wikipedia.org/wiki/Cryptographic_hash_function"
-msgstr ""
+msgstr "https://en.wikipedia.org/wiki/Cryptographic_hash_function"
 
 #: ../../library/hashlib.rst:843
 msgid ""
@@ -1051,7 +1111,7 @@ msgstr ""
 
 #: ../../library/hashlib.rst:846
 msgid "https://www.ietf.org/rfc/rfc8018.txt"
-msgstr ""
+msgstr "https://www.ietf.org/rfc/rfc8018.txt"
 
 #: ../../library/hashlib.rst:847
 msgid "PKCS #5: Password-Based Cryptography Specification Version 2.1"
@@ -1061,6 +1121,7 @@ msgstr ""
 msgid ""
 "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf"
 msgstr ""
+"https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf"
 
 #: ../../library/hashlib.rst:850
 msgid "NIST Recommendation for Password-Based Key Derivation."
@@ -1075,10 +1136,12 @@ msgid ""
 "secure hash algorithm, SHA1, SHA2, SHA224, SHA256, SHA384, SHA512, SHA3, "
 "Shake, Blake2"
 msgstr ""
+"secure hash algorithm, SHA1, SHA2, SHA224, SHA256, SHA384, SHA512, SHA3, "
+"Shake, Blake2"
 
 #: ../../library/hashlib.rst:53
 msgid "OpenSSL"
-msgstr ""
+msgstr "OpenSSL"
 
 #: ../../library/hashlib.rst:53
 msgid "(use in module hashlib)"
