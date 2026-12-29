@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:33+0000\n"
+"POT-Creation-Date: 2026-12-29 21:50+0000\n"
 "PO-Revision-Date: 2026-05-08 17:17+0000\n"
 "Last-Translator: Inada Naoki <songofacandy@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/python-doc/teams/5390/"
@@ -107,13 +107,10 @@ msgstr "デバッグモードが有効化されたときの動作:"
 
 #: ../../library/asyncio-dev.rst:49
 msgid ""
-"Many non-threadsafe asyncio APIs (such as :meth:`loop.call_soon` "
-"and :meth:`loop.call_at` methods) raise an exception if they are called from "
-"a wrong thread."
+"The :meth:`loop.call_soon`, :meth:`loop.call_later` and :meth:`loop.call_at` "
+"methods, which are not thread-safe, raise an exception if they are called "
+"from a wrong thread."
 msgstr ""
-"スレッドセーフでない asyncio APIs の多く (:meth:`loop.call_soon` "
-"や :meth:`loop.call_at` など) は、誤ったスレッドから呼び出されたときに例外を"
-"送出します。"
 
 #: ../../library/asyncio-dev.rst:53
 msgid ""
@@ -182,6 +179,14 @@ msgstr "loop.call_soon_threadsafe(fut.cancel)"
 
 #: ../../library/asyncio-dev.rst:85
 msgid ""
+"An event loop should not be shared across threads.  For example, creating a "
+"task with :meth:`loop.create_task` in one thread and then running the loop "
+"in another thread is not supported.  See :ref:`asyncio-threading` for more "
+"details."
+msgstr ""
+
+#: ../../library/asyncio-dev.rst:90
+msgid ""
 "To schedule a coroutine object from a different OS thread, "
 "the :func:`run_coroutine_threadsafe` function should be used. It returns "
 "a :class:`concurrent.futures.Future` to access the result::"
@@ -191,7 +196,7 @@ msgstr ""
 "い。 :func:`run_coroutine_threadsafe` は結果にアクセスするため"
 "の :class:`concurrent.futures.Future`  オブジェクトを返します:"
 
-#: ../../library/asyncio-dev.rst:89
+#: ../../library/asyncio-dev.rst:94
 msgid ""
 "async def coro_func():\n"
 "     return await asyncio.sleep(1, 42)\n"
@@ -211,13 +216,13 @@ msgstr ""
 "# 結果を待つ:\n"
 "result = future.result()"
 
-#: ../../library/asyncio-dev.rst:98
+#: ../../library/asyncio-dev.rst:103
 msgid "To handle signals the event loop must be run in the main thread."
 msgstr ""
 "シグナルの処理を行うには、イベントループはメインスレッド内で実行しなければな"
 "りません。"
 
-#: ../../library/asyncio-dev.rst:101
+#: ../../library/asyncio-dev.rst:106
 msgid ""
 "The :meth:`loop.run_in_executor` method can be used with "
 "a :class:`concurrent.futures.ThreadPoolExecutor` "
@@ -231,7 +236,7 @@ msgstr ""
 "ベントループの OS スレッドをブロックせずに、別の OS スレッドでブロッキング"
 "コードを実行できます。"
 
-#: ../../library/asyncio-dev.rst:107
+#: ../../library/asyncio-dev.rst:112
 msgid ""
 "There is currently no way to schedule coroutines or callbacks directly from "
 "a different process (such as one started with :mod:`multiprocessing`). "
@@ -253,11 +258,11 @@ msgstr ""
 "は :class:`concurrent.futures.ProcessPoolExecutor` とともに使用することで、別"
 "のプロセス内でコードを実行することもできます。"
 
-#: ../../library/asyncio-dev.rst:121
+#: ../../library/asyncio-dev.rst:126
 msgid "Running Blocking Code"
 msgstr "ブロッキングコードの実行"
 
-#: ../../library/asyncio-dev.rst:123
+#: ../../library/asyncio-dev.rst:128
 msgid ""
 "Blocking code, whether :term:`CPU-bound` or :term:`I/O-bound`, should not be "
 "called directly from the event loop thread.  For example, if a function "
@@ -270,7 +275,7 @@ msgstr ""
 "例えば、ある関数が CPU を集中的に使う計算を 1 秒間行うと、並行して実行中の "
 "asyncio の全タスクと I/O 操作が 1 秒遅れます。"
 
-#: ../../library/asyncio-dev.rst:129
+#: ../../library/asyncio-dev.rst:134
 msgid ""
 "An executor can be used to run a task in a different thread, including in a "
 "different interpreter, or even in a different process to avoid blocking the "
@@ -281,11 +286,11 @@ msgstr ""
 "理を実行し、イベントループの OS スレッドがブロックされるのを避けられます。\n"
 "詳細は :meth:`loop.run_in_executor` メソッドを参照してください。"
 
-#: ../../library/asyncio-dev.rst:139
+#: ../../library/asyncio-dev.rst:144
 msgid "Logging"
 msgstr "ログ記録"
 
-#: ../../library/asyncio-dev.rst:141
+#: ../../library/asyncio-dev.rst:146
 msgid ""
 "asyncio uses the :mod:`logging` module and all logging is performed via the "
 "``\"asyncio\"`` logger."
@@ -293,19 +298,18 @@ msgstr ""
 "asyncio は :mod:`logging` モジュールを利用し、 全てのログ記録は "
 "``\"asyncio\"`` ロガーを通じて行われます。"
 
-#: ../../library/asyncio-dev.rst:144
+#: ../../library/asyncio-dev.rst:149
 msgid ""
-"The default log level is :py:const:`logging.INFO`, which can be easily "
-"adjusted::"
+"The ``\"asyncio\"`` logger does not set a log level of its own, so the level "
+"of the root logger is used, which is :py:const:`logging.WARNING` by "
+"default.  It can be easily adjusted::"
 msgstr ""
-"デフォルトのログレベルは :py:const:`logging.INFO` ですが、これは簡単に調節で"
-"きます:"
 
-#: ../../library/asyncio-dev.rst:147
+#: ../../library/asyncio-dev.rst:153
 msgid "logging.getLogger(\"asyncio\").setLevel(logging.WARNING)"
 msgstr "logging.getLogger(\"asyncio\").setLevel(logging.WARNING)"
 
-#: ../../library/asyncio-dev.rst:150
+#: ../../library/asyncio-dev.rst:156
 msgid ""
 "Network logging can block the event loop. It is recommended to use a "
 "separate thread for handling logs or use non-blocking IO. For example, "
@@ -315,22 +319,18 @@ msgstr ""
 "を分離するか、ノンブロッキング IO を使用することを推奨します。例え"
 "ば、 :ref:`blocking-handlers` を見てください。"
 
-#: ../../library/asyncio-dev.rst:158
+#: ../../library/asyncio-dev.rst:164
 msgid "Detect never-awaited coroutines"
 msgstr "待ち受け処理を伴わないコルーチンの検出"
 
-#: ../../library/asyncio-dev.rst:160
+#: ../../library/asyncio-dev.rst:166
 msgid ""
 "When a coroutine function is called, but not awaited (e.g. ``coro()`` "
 "instead of ``await coro()``) or the coroutine is not scheduled "
-"with :meth:`asyncio.create_task`, asyncio will emit a :exc:`RuntimeWarning`::"
+"with :func:`asyncio.create_task`, asyncio will emit a :exc:`RuntimeWarning`::"
 msgstr ""
-"コルーチンが呼び出されただけで、待ち受け処理がない場合 (たとえば ``await "
-"coro()`` のかわりに ``coro()`` と書いてしまった場合) 、またはコルーチン"
-"が :meth:`asyncio.create_task` を使わずにスケジュールされた場合、 asyncio "
-"は :exc:`RuntimeWarning` 警告を送出します:"
 
-#: ../../library/asyncio-dev.rst:165
+#: ../../library/asyncio-dev.rst:171
 msgid ""
 "import asyncio\n"
 "\n"
@@ -352,12 +352,12 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../library/asyncio-dev.rst:175 ../../library/asyncio-dev.rst:220
-#: ../../library/asyncio-dev.rst:394 ../../library/asyncio-dev.rst:451
+#: ../../library/asyncio-dev.rst:181 ../../library/asyncio-dev.rst:226
+#: ../../library/asyncio-dev.rst:402 ../../library/asyncio-dev.rst:459
 msgid "Output::"
 msgstr "出力::"
 
-#: ../../library/asyncio-dev.rst:177
+#: ../../library/asyncio-dev.rst:183
 msgid ""
 "test.py:7: RuntimeWarning: coroutine 'test' was never awaited\n"
 "  test()"
@@ -365,43 +365,31 @@ msgstr ""
 "test.py:7: RuntimeWarning: coroutine 'test' was never awaited\n"
 "  test()"
 
-#: ../../library/asyncio-dev.rst:180 ../../library/asyncio-dev.rst:236
+#: ../../library/asyncio-dev.rst:186 ../../library/asyncio-dev.rst:241
 msgid "Output in debug mode::"
 msgstr "デバッグモードの出力::"
 
-#: ../../library/asyncio-dev.rst:182
+#: ../../library/asyncio-dev.rst:188
 msgid ""
 "test.py:7: RuntimeWarning: coroutine 'test' was never awaited\n"
 "Coroutine created at (most recent call last)\n"
-"  File \"../t.py\", line 9, in <module>\n"
+"  File \"test.py\", line 9, in <module>\n"
 "    asyncio.run(main(), debug=True)\n"
 "\n"
 "  < .. >\n"
 "\n"
-"  File \"../t.py\", line 7, in main\n"
+"  File \"test.py\", line 7, in main\n"
 "    test()\n"
 "  test()"
 msgstr ""
-"test.py:7: RuntimeWarning: coroutine 'test' was never awaited\n"
-"Coroutine created at (most recent call last)\n"
-"  File \"../t.py\", line 9, in <module>\n"
-"    asyncio.run(main(), debug=True)\n"
-"\n"
-"  < .. >\n"
-"\n"
-"  File \"../t.py\", line 7, in main\n"
-"    test()\n"
-"  test()"
 
-#: ../../library/asyncio-dev.rst:193
+#: ../../library/asyncio-dev.rst:199
 msgid ""
 "The usual fix is to either await the coroutine or call "
-"the :meth:`asyncio.create_task` function::"
+"the :func:`asyncio.create_task` function::"
 msgstr ""
-"通常の修正方法はコルーチンを待ち受ける (await) "
-"か、 :meth:`asyncio.create_task` 関数を呼び出すことです:"
 
-#: ../../library/asyncio-dev.rst:196
+#: ../../library/asyncio-dev.rst:202
 msgid ""
 "async def main():\n"
 "    await test()"
@@ -409,11 +397,11 @@ msgstr ""
 "async def main():\n"
 "    await test()"
 
-#: ../../library/asyncio-dev.rst:201
+#: ../../library/asyncio-dev.rst:207
 msgid "Detect never-retrieved exceptions"
 msgstr "回収されない例外の検出"
 
-#: ../../library/asyncio-dev.rst:203
+#: ../../library/asyncio-dev.rst:209
 msgid ""
 "If a :meth:`Future.set_exception` is called but the Future object is never "
 "awaited on, the exception would never be propagated to the user code.  In "
@@ -425,11 +413,11 @@ msgstr ""
 "この場合 asyncio は、 Future オブジェクトがガベージコレクションの対象となった"
 "ときにログメッセージを送出することがあります。"
 
-#: ../../library/asyncio-dev.rst:208
+#: ../../library/asyncio-dev.rst:214
 msgid "Example of an unhandled exception::"
 msgstr "処理されない例外の例:"
 
-#: ../../library/asyncio-dev.rst:210
+#: ../../library/asyncio-dev.rst:216
 msgid ""
 "import asyncio\n"
 "\n"
@@ -451,27 +439,19 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../library/asyncio-dev.rst:222
+#: ../../library/asyncio-dev.rst:228
 msgid ""
 "Task exception was never retrieved\n"
-"future: <Task finished coro=<bug() done, defined at test.py:3>\n"
+"future: <Task finished name='Task-2' coro=<bug() done, defined at "
+"test.py:3>\n"
 "  exception=Exception('not consumed')>\n"
-"\n"
 "Traceback (most recent call last):\n"
 "  File \"test.py\", line 4, in bug\n"
 "    raise Exception(\"not consumed\")\n"
 "Exception: not consumed"
 msgstr ""
-"Task exception was never retrieved\n"
-"future: <Task finished coro=<bug() done, defined at test.py:3>\n"
-"  exception=Exception('not consumed')>\n"
-"\n"
-"Traceback (most recent call last):\n"
-"  File \"test.py\", line 4, in bug\n"
-"    raise Exception(\"not consumed\")\n"
-"Exception: not consumed"
 
-#: ../../library/asyncio-dev.rst:231
+#: ../../library/asyncio-dev.rst:236
 msgid ""
 ":ref:`Enable the debug mode <asyncio-debug-mode>` to get the traceback where "
 "the task was created::"
@@ -479,47 +459,37 @@ msgstr ""
 "タスクが生成された箇所を特定するには、 :ref:`デバッグモードを有効化して "
 "<asyncio-debug-mode>` トレースバックを取得してください:"
 
-#: ../../library/asyncio-dev.rst:234
+#: ../../library/asyncio-dev.rst:239
 msgid "asyncio.run(main(), debug=True)"
 msgstr "asyncio.run(main(), debug=True)"
 
-#: ../../library/asyncio-dev.rst:238
+#: ../../library/asyncio-dev.rst:243
 msgid ""
 "Task exception was never retrieved\n"
-"future: <Task finished coro=<bug() done, defined at test.py:3>\n"
-"    exception=Exception('not consumed') created at asyncio/tasks.py:321>\n"
-"\n"
+"future: <Task finished name='Task-2' coro=<bug() done, defined at "
+"test.py:3>\n"
+"  exception=Exception('not consumed') created at asyncio/tasks.py:409>\n"
 "source_traceback: Object created at (most recent call last):\n"
-"  File \"../t.py\", line 9, in <module>\n"
+"  File \"test.py\", line 9, in <module>\n"
 "    asyncio.run(main(), debug=True)\n"
 "\n"
 "< .. >\n"
 "\n"
+"  File \"test.py\", line 7, in main\n"
+"    asyncio.create_task(bug())\n"
+"  File \"asyncio/tasks.py\", line 409, in create_task\n"
+"    return loop.create_task(coro, **kwargs)\n"
 "Traceback (most recent call last):\n"
-"  File \"../t.py\", line 4, in bug\n"
+"  File \"test.py\", line 4, in bug\n"
 "    raise Exception(\"not consumed\")\n"
 "Exception: not consumed"
 msgstr ""
-"Task exception was never retrieved\n"
-"future: <Task finished coro=<bug() done, defined at test.py:3>\n"
-"    exception=Exception('not consumed') created at asyncio/tasks.py:321>\n"
-"\n"
-"source_traceback: Object created at (most recent call last):\n"
-"  File \"../t.py\", line 9, in <module>\n"
-"    asyncio.run(main(), debug=True)\n"
-"\n"
-"< .. >\n"
-"\n"
-"Traceback (most recent call last):\n"
-"  File \"../t.py\", line 4, in bug\n"
-"    raise Exception(\"not consumed\")\n"
-"Exception: not consumed"
 
-#: ../../library/asyncio-dev.rst:255
+#: ../../library/asyncio-dev.rst:263
 msgid "Asynchronous generators best practices"
 msgstr "非同期ジェネレーターを使う際の推奨事項"
 
-#: ../../library/asyncio-dev.rst:257
+#: ../../library/asyncio-dev.rst:265
 msgid ""
 "Writing correct and efficient asyncio code requires awareness of certain "
 "pitfalls. This section outlines essential best practices that can save you "
@@ -529,11 +499,11 @@ msgstr ""
 "あります。\n"
 "この節では、長時間のデバッグを避けるために役立つ重要な実践方法を説明します。"
 
-#: ../../library/asyncio-dev.rst:262
+#: ../../library/asyncio-dev.rst:270
 msgid "Close asynchronous generators explicitly"
 msgstr "非同期ジェネレーターを明示的に閉じる"
 
-#: ../../library/asyncio-dev.rst:264
+#: ../../library/asyncio-dev.rst:272
 msgid ""
 "It is recommended to manually close the :term:`asynchronous generator "
 "<asynchronous generator iterator>`. If a generator exits early - for "
@@ -551,7 +521,7 @@ msgstr ""
 "ガベージコレクション用フックが呼び出されたときに、後始末が行われることがあり"
 "ます。"
 
-#: ../../library/asyncio-dev.rst:272
+#: ../../library/asyncio-dev.rst:280
 msgid ""
 "To avoid this, explicitly close the generator by calling "
 "its :meth:`~agen.aclose` method, or use the :func:`contextlib.aclosing` "
@@ -561,7 +531,7 @@ msgstr ""
 "ターを閉じるか、:func:`contextlib.aclosing` コンテキストマネージャーを使って"
 "ください。 ::"
 
-#: ../../library/asyncio-dev.rst:276
+#: ../../library/asyncio-dev.rst:284
 msgid ""
 "import asyncio\n"
 "import contextlib\n"
@@ -591,7 +561,7 @@ msgstr ""
 "\n"
 "asyncio.run(func())"
 
-#: ../../library/asyncio-dev.rst:290
+#: ../../library/asyncio-dev.rst:298
 msgid ""
 "As noted above, the cleanup code for these asynchronous generators is "
 "deferred. The following example demonstrates that the finalization of an "
@@ -601,7 +571,7 @@ msgstr ""
 "次の例は、非同期ジェネレーターの終了処理が予期しない順序で行われる場合を示し"
 "ています。 ::"
 
-#: ../../library/asyncio-dev.rst:294
+#: ../../library/asyncio-dev.rst:302
 msgid ""
 "import asyncio\n"
 "work_done = False\n"
@@ -655,11 +625,11 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../library/asyncio-dev.rst:320
+#: ../../library/asyncio-dev.rst:328
 msgid "For this example, we get the following output::"
 msgstr "この例の出力は次のようになります。 ::"
 
-#: ../../library/asyncio-dev.rst:322
+#: ../../library/asyncio-dev.rst:330
 msgid ""
 "unhandled exception during asyncio.run() shutdown\n"
 "task: <Task finished name='Task-3' coro=<<async_generator_athrow without "
@@ -693,7 +663,7 @@ msgstr ""
 "           ^^^^^^^^^\n"
 "AssertionError"
 
-#: ../../library/asyncio-dev.rst:337
+#: ../../library/asyncio-dev.rst:345
 msgid ""
 "The ``cursor()`` asynchronous generator was finalized before the ``rows`` "
 "generator - an unexpected behavior."
@@ -702,7 +672,7 @@ msgstr ""
 "行われています。\n"
 "これは意図しない動作です。"
 
-#: ../../library/asyncio-dev.rst:340
+#: ../../library/asyncio-dev.rst:348
 msgid ""
 "The example can be fixed by explicitly closing the ``cursor`` and ``rows`` "
 "async-generators::"
@@ -710,7 +680,7 @@ msgstr ""
 "この例は、``cursor`` と ``rows`` の非同期ジェネレーターを明示的に閉じることで"
 "修正できます。 ::"
 
-#: ../../library/asyncio-dev.rst:343
+#: ../../library/asyncio-dev.rst:351
 msgid ""
 "async def main():\n"
 "    async with contextlib.aclosing(cursor()) as cursor_gen:\n"
@@ -728,17 +698,17 @@ msgstr ""
 "                    break\n"
 "            break"
 
-#: ../../library/asyncio-dev.rst:353
+#: ../../library/asyncio-dev.rst:361
 msgid "Create asynchronous generators only when the event loop is running"
 msgstr ""
 
-#: ../../library/asyncio-dev.rst:355
+#: ../../library/asyncio-dev.rst:363
 msgid ""
 "It is recommended to create :term:`asynchronous generators <asynchronous "
 "generator iterator>` only after the event loop has been created."
 msgstr ""
 
-#: ../../library/asyncio-dev.rst:359
+#: ../../library/asyncio-dev.rst:367
 msgid ""
 "To ensure that asynchronous generators close reliably, the event loop uses "
 "the :func:`sys.set_asyncgen_hooks` function to register callback functions. "
@@ -750,7 +720,7 @@ msgstr ""
 "これらのコールバックは、実行中の非同期ジェネレーターの一覧を更新し、整合性を"
 "保ちます。"
 
-#: ../../library/asyncio-dev.rst:364
+#: ../../library/asyncio-dev.rst:372
 msgid ""
 "When the :meth:`loop.shutdown_asyncgens() <asyncio.loop.shutdown_asyncgens>` "
 "function is called, the running generators are stopped gracefully and the "
@@ -759,7 +729,7 @@ msgstr ""
 ":meth:`loop.shutdown_asyncgens() <asyncio.loop.shutdown_asyncgens>` 関数が呼"
 "び出されると、実行中のジェネレーターの終了処理を行い、一覧を空にします。"
 
-#: ../../library/asyncio-dev.rst:368
+#: ../../library/asyncio-dev.rst:376
 msgid ""
 "The asynchronous generator invokes the corresponding system hook during its "
 "first iteration. At the same time, the generator records that the hook has "
@@ -769,7 +739,7 @@ msgstr ""
 "します。\n"
 "同時に、フックを呼び出したことを記録し、以後は再び呼び出しません。"
 
-#: ../../library/asyncio-dev.rst:372
+#: ../../library/asyncio-dev.rst:380
 msgid ""
 "Therefore, if iteration begins before the event loop is created, the event "
 "loop will not be able to add the generator to its list of active generators "
@@ -778,11 +748,11 @@ msgid ""
 "necessary."
 msgstr ""
 
-#: ../../library/asyncio-dev.rst:378
+#: ../../library/asyncio-dev.rst:386
 msgid "Consider the following example::"
 msgstr "次に示す例について考えてみてください。::"
 
-#: ../../library/asyncio-dev.rst:380
+#: ../../library/asyncio-dev.rst:388
 msgid ""
 "import asyncio\n"
 "\n"
@@ -811,32 +781,32 @@ msgstr ""
 "    agen = agenfn()\n"
 "    print(runner.run(anext(agen)))\n"
 "    del agen"
-
-#: ../../library/asyncio-dev.rst:396
-msgid ""
-"10\n"
-"Exception ignored while closing generator <async_generator object agenfn at "
-"0x000002F71CD10D70>:\n"
-"Traceback (most recent call last):\n"
-"  File \"example.py\", line 13, in <module>\n"
-"    del agen\n"
-"        ^^^^\n"
-"RuntimeError: async generator ignored GeneratorExit"
-msgstr ""
-"10\n"
-"Exception ignored while closing generator <async_generator object agenfn at "
-"0x000002F71CD10D70>:\n"
-"Traceback (most recent call last):\n"
-"  File \"example.py\", line 13, in <module>\n"
-"    del agen\n"
-"        ^^^^\n"
-"RuntimeError: async generator ignored GeneratorExit"
 
 #: ../../library/asyncio-dev.rst:404
+msgid ""
+"10\n"
+"Exception ignored while closing generator <async_generator object agenfn at "
+"0x000002F71CD10D70>:\n"
+"Traceback (most recent call last):\n"
+"  File \"example.py\", line 13, in <module>\n"
+"    del agen\n"
+"        ^^^^\n"
+"RuntimeError: async generator ignored GeneratorExit"
+msgstr ""
+"10\n"
+"Exception ignored while closing generator <async_generator object agenfn at "
+"0x000002F71CD10D70>:\n"
+"Traceback (most recent call last):\n"
+"  File \"example.py\", line 13, in <module>\n"
+"    del agen\n"
+"        ^^^^\n"
+"RuntimeError: async generator ignored GeneratorExit"
+
+#: ../../library/asyncio-dev.rst:412
 msgid "This example can be fixed as follows::"
 msgstr "この例は次のように修正できます。 ::"
 
-#: ../../library/asyncio-dev.rst:406
+#: ../../library/asyncio-dev.rst:414
 msgid ""
 "import asyncio\n"
 "\n"
@@ -868,11 +838,11 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../library/asyncio-dev.rst:423
+#: ../../library/asyncio-dev.rst:431
 msgid "Avoid concurrent iteration and closure of the same generator"
 msgstr "同じジェネレーターのイテレーションとクローズを並行して行わない"
 
-#: ../../library/asyncio-dev.rst:425
+#: ../../library/asyncio-dev.rst:433
 msgid ""
 "Async generators may be reentered while "
 "another :meth:`~agen.__anext__` / :meth:`~agen.athrow` / :meth:`~agen.aclose` "
@@ -880,11 +850,11 @@ msgid ""
 "generator and can cause errors."
 msgstr ""
 
-#: ../../library/asyncio-dev.rst:430
+#: ../../library/asyncio-dev.rst:438
 msgid "Let's consider the following example::"
 msgstr "次の例を考えてみてください。 ::"
 
-#: ../../library/asyncio-dev.rst:432
+#: ../../library/asyncio-dev.rst:440
 msgid ""
 "import asyncio\n"
 "\n"
@@ -924,7 +894,7 @@ msgstr ""
 "\n"
 "asyncio.run(amain())"
 
-#: ../../library/asyncio-dev.rst:453
+#: ../../library/asyncio-dev.rst:461
 msgid ""
 "received A\n"
 "Traceback (most recent call last):\n"
@@ -962,7 +932,7 @@ msgstr ""
 "    await fb\n"
 "RuntimeError: anext(): asynchronous generator is already running"
 
-#: ../../library/asyncio-dev.rst:472
+#: ../../library/asyncio-dev.rst:480
 msgid ""
 "Therefore, it is recommended to avoid using asynchronous generators in "
 "parallel tasks or across multiple event loops."
