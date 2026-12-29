@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 04:46+0000\n"
+"POT-Creation-Date: 2026-12-29 21:00+0000\n"
 "PO-Revision-Date: 2026-06-11 17:36+0000\n"
 "Last-Translator: André Moreira <afrmscb@gmail.com>, 2026\n"
 "Language-Team: Portuguese (Portugal) (https://app.transifex.com/python-doc/"
@@ -24,31 +24,33 @@ msgstr ""
 "1000000 == 0 ? 1 : 2;\n"
 
 #: ../../library/asyncio-threading.rst:6
-msgid "asyncio and free-threaded Python"
-msgstr "O asyncio e o Python *free-threaded*"
+msgid "asyncio and threads"
+msgstr ""
 
 #: ../../library/asyncio-threading.rst:8
 msgid ""
 "asyncio uses an event loop as a scheduler to enable highly efficient "
 "concurrency by switching between tasks to allow non-blocking I/O operations. "
-"This results in better performance for :term:`I/O-bound` use cases. It also "
-"allows off-loading :term:`CPU-bound` work to a thread or process pool, but "
-"that is still limited by the :term:`global interpreter lock` in CPython."
+"This results in better performance for :term:`I/O-bound` use cases."
 msgstr ""
 
-#: ../../library/asyncio-threading.rst:15
+#: ../../library/asyncio-threading.rst:13
 msgid ""
-"However, in :ref:`free-threaded Python <freethreading-python-howto>`, the "
-"GIL is disabled and Python can run true multi-threaded code. This means that "
-"asyncio can now take advantage of multiple CPU cores without the limitations "
-"imposed by the GIL."
+"An event loop runs in a single thread, but asyncio can be combined with "
+"threads: blocking or :term:`CPU-bound` work can be off-loaded to a thread "
+"(see :ref:`asyncio-handle-blocking`), and each thread can run its own event "
+"loop. This guide describes how to use asyncio together with threads safely."
 msgstr ""
-"Contudo, no :ref:`Python free-threaded <freethreading-python-howto>`, o GIL "
-"está desativado e o Python pode executar código *multi-threaded* real. Isto "
-"significa que o asyncio pode agora tirar partido de múltiplos *cores* de "
-"CPU, sem as limitações impostas pelo GIL."
 
-#: ../../library/asyncio-threading.rst:20
+#: ../../library/asyncio-threading.rst:19
+msgid ""
+"With the :term:`global interpreter lock`, only one thread executes Python "
+"code at a time, so threads help with blocking calls but not with CPU-bound "
+"Python code. In :ref:`free-threaded Python <freethreading-python-howto>`, "
+"the GIL is disabled and asyncio can take advantage of multiple CPU cores."
+msgstr ""
+
+#: ../../library/asyncio-threading.rst:25
 msgid ""
 "Since Python 3.14, asyncio has first-class support for free-threaded Python, "
 "and the implementation of asyncio is safe to use in a multi-threaded "
@@ -58,7 +60,7 @@ msgstr ""
 "Python *free-threaded*, sendo a implementação do asyncio segura para ser "
 "utilizada num ambiente *multi-threaded*."
 
-#: ../../library/asyncio-threading.rst:24
+#: ../../library/asyncio-threading.rst:29
 msgid ""
 "A single event loop on one core can handle many connections concurrently, "
 "but the Python code that runs to handle each one still executes serially. "
@@ -66,21 +68,11 @@ msgid ""
 "handling becomes the bottleneck, and a single core can no longer keep up. "
 "Combining asyncio with threads is most useful here: by running an event loop "
 "per thread, the handling of different requests can run in parallel across "
-"multiple CPU cores. It is also useful when you need to run blocking or CPU-"
-"bound code from an asyncio application."
+"multiple CPU cores in the free-threaded build. It is also useful when you "
+"need to run blocking or CPU-bound code from an asyncio application."
 msgstr ""
-"Um único *event loop* num único *core* consegue gerir muitas ligações de "
-"forma concorrente, mas o código Python executado para processar cada uma "
-"delas continua a ser executado sequencialmente. Assim que os pedidos "
-"envolvem uma quantidade não trivial de computação por pedido, esse "
-"processamento torna-se o *bottleneck*, e um único *core* deixa de conseguir "
-"acompanhar a carga. Combinar o asyncio com *threads* é extremamente útil "
-"neste cenário: ao executar um *event loop* por *thread*, o processamento de "
-"diferentes pedidos pode correr em paralelo através de múltiplos *cores* de "
-"CPU. Também é útil quando necessita de executar código bloqueante ou *CPU-"
-"bound* a partir de uma aplicação asyncio."
 
-#: ../../library/asyncio-threading.rst:37
+#: ../../library/asyncio-threading.rst:42
 msgid ""
 "`Scaling asyncio on Free-Threaded Python <https://labs.quansight.org/blog/"
 "scaling-asyncio-on-free-threaded-python>`__, a blog post by Kumar Aditya "
@@ -94,32 +86,26 @@ msgstr ""
 "eficiente sob o Python *free-threaded*, juntamente com *benchmarks* das "
 "melhorias resultantes."
 
-#: ../../library/asyncio-threading.rst:45
+#: ../../library/asyncio-threading.rst:50
 msgid "Thread safety considerations"
 msgstr "Considerações de segurança de *threads* (*thread safety*)"
 
-#: ../../library/asyncio-threading.rst:47
+#: ../../library/asyncio-threading.rst:52
 msgid ""
-"While asyncio is designed to be thread-safe in a free-threaded Python "
-"environment, there are still some considerations to keep in mind when using "
-"asyncio with threads:"
+"The following considerations apply when using asyncio with threads, on both "
+"the default and the free-threaded build:"
 msgstr ""
-"Embora o asyncio tenha sido desenhado para ser *thread-safe* num ambiente "
-"Python *free-threaded*, existem ainda algumas considerações a ter em conta "
-"ao utilizar o asyncio com *threads*:"
 
-#: ../../library/asyncio-threading.rst:51
+#: ../../library/asyncio-threading.rst:55
 msgid ""
 "**Event loop**: Each thread should have its own event loop which should not "
 "be shared across threads. This ensures that the event loop can manage its "
-"own tasks and callbacks without interference from other threads."
+"own tasks and callbacks without interference from other threads. For "
+"example, creating a task with :meth:`loop.create_task` in one thread and "
+"then running the loop in another thread is not supported."
 msgstr ""
-"**Event loop**: Cada *thread* deve ter o seu próprio *event loop*, o qual "
-"não deve ser partilhado entre *threads*. Isto garante que o *event loop* "
-"consegue gerir as suas próprias *tasks* e *callbacks* sem interferência de "
-"outras *threads*."
 
-#: ../../library/asyncio-threading.rst:56
+#: ../../library/asyncio-threading.rst:62
 msgid ""
 "**Task management**: Tasks and futures created in one thread should not be "
 "awaited or manipulated from another thread."
@@ -127,7 +113,7 @@ msgstr ""
 "**Gestão de *tasks***: As *tasks* e *futures* criados numa *thread* não "
 "devem ser alvo de *await* nem manipulados a partir de outra *thread*."
 
-#: ../../library/asyncio-threading.rst:59
+#: ../../library/asyncio-threading.rst:65
 msgid ""
 "**Thread-safe APIs**: When interacting with asyncio from multiple threads, "
 "it's important to use thread-safe APIs provided by asyncio, such "
@@ -143,7 +129,7 @@ msgstr ""
 "executar um *callback* a partir de uma *thread* diferente, pode "
 "utilizar :meth:`loop.call_soon_threadsafe` para o agendar em segurança."
 
-#: ../../library/asyncio-threading.rst:66
+#: ../../library/asyncio-threading.rst:72
 msgid ""
 "**Synchronization**: The synchronization primitives provided by asyncio "
 "(like :class:`asyncio.Lock` and :class:`asyncio.Event`) are not designed to "
@@ -157,27 +143,23 @@ msgstr ""
 "entre *threads*, deve, em alternativa, utilizar as primitivas de "
 "sincronização do módulo :mod:`threading`."
 
-#: ../../library/asyncio-threading.rst:74
-msgid "Using asyncio with threads"
-msgstr "Utilizar o asyncio com *threads*"
-
-#: ../../library/asyncio-threading.rst:76
-msgid ""
-"asyncio supports running one event loop per thread, which allows you to take "
-"advantage of multiple CPU cores in a free-threaded Python environment. Each "
-"thread can run its own event loop, and tasks can be scheduled on those loops "
-"independently."
+#: ../../library/asyncio-threading.rst:80
+msgid "Running an event loop per thread"
 msgstr ""
-"O asyncio suporta a execução de um *event loop* por *thread*, o que lhe "
-"permite tirar partido de múltiplos *cores* de CPU num ambiente Python *free-"
-"threaded*. Cada *thread* pode correr o seu próprio *event loop*, e as "
-"*tasks* podem ser agendadas nesses *loops* de forma independente."
 
-#: ../../library/asyncio-threading.rst:81
+#: ../../library/asyncio-threading.rst:82
+msgid ""
+"asyncio supports running one event loop per thread. In a free-threaded "
+"Python environment this allows you to take advantage of multiple CPU cores. "
+"Each thread can run its own event loop, and tasks can be scheduled on those "
+"loops independently."
+msgstr ""
+
+#: ../../library/asyncio-threading.rst:87
 msgid "Here's an example of how to use asyncio with threads::"
 msgstr "Eis um exemplo de como utilizar o asyncio com *threads*::"
 
-#: ../../library/asyncio-threading.rst:83
+#: ../../library/asyncio-threading.rst:89
 msgid ""
 "import asyncio\n"
 "import threading\n"
@@ -219,7 +201,7 @@ msgstr ""
 "for t in threads:\n"
 "    t.join()"
 
-#: ../../library/asyncio-threading.rst:103
+#: ../../library/asyncio-threading.rst:109
 msgid ""
 "In this example, each thread creates its own event loop "
 "with :func:`asyncio.run` and runs a coroutine on it. The threads execute "
@@ -231,24 +213,19 @@ msgstr ""
 "executam de forma concorrente e, numa *build free-threaded*, podem correr em "
 "*cores* de CPU separados em paralelo."
 
-#: ../../library/asyncio-threading.rst:110
+#: ../../library/asyncio-threading.rst:116
 msgid "Producer/consumer across threads"
 msgstr "Produtor/consumidor entre *threads*"
 
-#: ../../library/asyncio-threading.rst:112
+#: ../../library/asyncio-threading.rst:118
 msgid ""
 "When a regular (non-asyncio) thread needs to hand work to an asyncio event "
 "loop running in another thread, use a thread-safe primitive such "
 "as :class:`queue.Queue` rather than :class:`asyncio.Queue`, which is only "
-"safe within a single event loop.::"
+"safe within a single event loop::"
 msgstr ""
-"Quando uma *thread* normal (que não seja do asyncio) necessita de passar "
-"trabalho para um *event loop* do asyncio a correr noutra *thread*, utilize "
-"uma primitiva *thread-safe* como :class:`queue.Queue` em vez "
-"de :class:`asyncio.Queue`, a qual apenas é segura dentro de um único *event "
-"loop*.::"
 
-#: ../../library/asyncio-threading.rst:117
+#: ../../library/asyncio-threading.rst:123
 msgid ""
 "import asyncio\n"
 "import queue\n"
@@ -263,10 +240,7 @@ msgid ""
 "async def consumer(q: queue.Queue[int]) -> None:\n"
 "    while True:\n"
 "        try:\n"
-"            item = q.get_nowait()\n"
-"        except queue.Empty:\n"
-"            await asyncio.sleep(0.1)\n"
-"            continue\n"
+"            item = await asyncio.to_thread(q.get)\n"
 "        except queue.ShutDown:\n"
 "            break\n"
 "        print(f\"Consumed {item}\")\n"
@@ -280,49 +254,15 @@ msgid ""
 "producer(q)\n"
 "consumer_thread.join()"
 msgstr ""
-"import asyncio\n"
-"import queue\n"
-"import threading\n"
-"\n"
-"def producer(q: queue.Queue[int]) -> None:\n"
-"    for i in range(5):\n"
-"        print(f\"Producing {i}\")\n"
-"        q.put(i)\n"
-"    q.shutdown()\n"
-"\n"
-"async def consumer(q: queue.Queue[int]) -> None:\n"
-"    while True:\n"
-"        try:\n"
-"            item = q.get_nowait()\n"
-"        except queue.Empty:\n"
-"            await asyncio.sleep(0.1)\n"
-"            continue\n"
-"        except queue.ShutDown:\n"
-"            break\n"
-"        print(f\"Consumed {item}\")\n"
-"        await asyncio.sleep(item)\n"
-"\n"
-"q: queue.Queue[int] = queue.Queue()\n"
-"consumer_thread = threading.Thread(\n"
-"    target=lambda: asyncio.run(consumer(q))\n"
-")\n"
-"consumer_thread.start()\n"
-"producer(q)\n"
-"consumer_thread.join()"
 
-#: ../../library/asyncio-threading.rst:147
+#: ../../library/asyncio-threading.rst:150
 msgid ""
 "The producer runs on the main thread while the consumer runs inside an event "
 "loop on its own thread, yet they communicate safely through ``queue.Queue``. "
-"When the queue is empty the consumer sleeps briefly and tries again. When "
-"the producer is done it calls :meth:`~queue.Queue.shutdown`, which causes "
-"subsequent :meth:`~queue.Queue.get_nowait` calls to "
-"raise :exc:`queue.ShutDown` so the consumer can exit cleanly."
+"Since :meth:`~queue.Queue.get` blocks while the queue is empty, the consumer "
+"calls it with :func:`asyncio.to_thread` so that the event loop is not "
+"blocked while waiting for an item. When the producer is done it "
+"calls :meth:`~queue.Queue.shutdown`, which causes :meth:`~queue.Queue.get` "
+"to raise :exc:`queue.ShutDown` once the queue is empty so the consumer can "
+"exit cleanly."
 msgstr ""
-"O produtor corre na *main thread* enquanto o consumidor corre dentro de um "
-"*event loop* na sua própria *thread*; ainda assim, comunicam em segurança "
-"através de ``queue.Queue``. Quando a *queue* está vazia, o consumidor "
-"adormece brevemente e tenta novamente. Quando o produtor termina, este "
-"chama :meth:`~queue.Queue.shutdown`, o que faz com que as chamadas "
-"subsequentes a :meth:`~queue.Queue.get_nowait` lancem :exc:`queue.ShutDown` "
-"para que o consumidor possa sair de forma limpa."
